@@ -1,4 +1,4 @@
-local VERSION = 1
+local VERSION = 2
 --[[
      ~ qLocalization
      ~ automatic localization wrapper for Lua menu interfaces
@@ -405,6 +405,12 @@ local localization = qLocalization.new({
 		rb_server_tip = "Sends your Umbrella login and match data over HTTPS\nfor server advice and player statistics.",
 		rb_update = "Auto update",
 		rb_update_tip = "Downloads a new version outside a match\nfrom the server or from GitHub.\nInstalled version: " .. VERSION,
+		rb_update_now = "Update now",
+		rb_update_now_tip = "Checks for a new version and installs it right away,\neven during a match. All scripts reload.",
+		rb_update_busy = "Checking...",
+		rb_update_latest = "Up to date, version " .. VERSION,
+		rb_update_failed = "Failed, try again",
+		rb_update_name = "Rename the file to ranked_builder.lua",
 		rb_skill = "Level up hint",
 		rb_skill_tip = "Shows the ability to level\nabove the ability bar\nwhile you have a free point",
 		rb_level = "Level up",
@@ -533,6 +539,12 @@ local localization = qLocalization.new({
 		rb_server_tip = "Передаёт логин Umbrella и данные матча по HTTPS\nдля рекомендаций и статистики игроков.",
 		rb_update = "Автообновление",
 		rb_update_tip = "Скачивает новую версию, пока ты не в матче,\nс сервера или с GitHub.\nСтоит версия " .. VERSION,
+		rb_update_now = "Обновить сейчас",
+		rb_update_now_tip = "Ищет новую версию и сразу ставит её,\nдаже во время матча. Все скрипты перезагрузятся.",
+		rb_update_busy = "Проверяю...",
+		rb_update_latest = "Стоит последняя версия " .. VERSION,
+		rb_update_failed = "Не вышло, нажми ещё раз",
+		rb_update_name = "Назови файл ranked_builder.lua",
 		rb_skill = "Подсказка прокачки",
 		rb_skill_tip = "Показывает над способностями,\nчто качать, пока есть\nсвободное очко",
 		rb_level = "Качай",
@@ -693,6 +705,8 @@ do
 	ui.server:ToolTip("rb_server_tip")
 	ui.update = g_main:Switch("rb_update", true, "\u{f021}")
 	ui.update:ToolTip("rb_update_tip")
+	ui.update_now = g_main:Button("rb_update_now", function() end)
+	ui.update_now:ToolTip("rb_update_now_tip")
 
 	ui.rank = g_main:Combo("rb_rank", { "rb_rank_auto", "rb_rank_1", "rb_rank_2", "rb_rank_3", "rb_rank_4", "rb_rank_5", "rb_rank_6", "rb_rank_7" }, 0)
 	ui.rank:Icon("\u{f091}")
@@ -2387,17 +2401,23 @@ function update.fetch(name, done)
 	if sent == false then update.fail("request not sent") end
 end
 
+function update.finish(text)
+	if update.manual then ui.update_now:ForceLocalization(L(text)) end
+	update.manual, update.source = nil, 1
+end
+
 function update.fail(why)
 	log("update from " .. update.bases[update.source] .. ": " .. why)
 	update.ticket, update.queue, update.version = nil, nil, nil
 	update.source = update.source % #update.bases + 1
 	update.at = os.clock() + (update.source > 1 and 1 or update.EVERY)
+	if update.source == 1 then update.finish("rb_update_failed") end
 end
 
 function update.check()
 	update.at = os.clock() + update.EVERY
 	local mine = read_file(update.SCRIPT, 64, update.folder(update.SCRIPT)) or ""
-	if not mine:find("^local VERSION = " .. VERSION .. "%s") then return log("update: " .. update.SCRIPT .. " is not this script") end
+	if not mine:find("^local VERSION = " .. VERSION .. "%s") then return update.finish("rb_update_name") end
 	update.fetch("latest.txt", function(body)
 		local version = tonumber((body or ""):match("^(%d+)\n"))
 		if not version then return update.fail("no version") end
@@ -2406,10 +2426,7 @@ function update.check()
 		for name, sum, since in body:gmatch("([%w_]+%.%l+)\t(%x+)\t(%d+)\n") do
 			if version >= VERSION and (tonumber(since) > VERSION or not read_file(name, 1, update.folder(name))) then queue[#queue + 1] = { name = name, sum = sum } end
 		end
-		if #queue == 0 then
-			update.source = 1
-			return
-		end
+		if #queue == 0 then return update.finish("rb_update_latest") end
 		update.version, update.queue = version, queue
 		update.load(1)
 	end)
@@ -2452,7 +2469,7 @@ function update.apply()
 end
 
 function update.tick()
-	if not ui.update:Get() or Engine.IsInGame() then return end
+	if not update.manual and (not ui.update:Get() or Engine.IsInGame()) then return end
 	if update.ready then
 		update.apply()
 	elseif update.ticket then
@@ -2461,6 +2478,11 @@ function update.tick()
 		update.check()
 	end
 end
+
+ui.update_now:SetCallback(function()
+	update.manual, update.at = true, 0
+	ui.update_now:ForceLocalization(L("rb_update_busy"))
+end)
 
 local function glance()
 	local me = Players.GetLocal()
