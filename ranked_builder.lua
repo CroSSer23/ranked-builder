@@ -1,4 +1,5 @@
-local VERSION = 2
+local VERSION = 3
+local RELEASE = "2.1"
 --[[
      ~ qLocalization
      ~ automatic localization wrapper for Lua menu interfaces
@@ -388,11 +389,11 @@ local localization = qLocalization.new({
 		rb_unseen = "ENEMIES GO INVISIBLE", rb_unseen_tip = "Nobody in your team can see them:",
 		rb_ransom_ok = "Buyback %s: enough gold", rb_ransom_low = "Buyback %s: %s short", rb_ransom_after = "Buyback %s: %s short after this purchase",
 		rb_hidden = "HIDDEN BY YOU", rb_hidden_tip = "Left click the item to advise it again", rb_hide_on = "Do not advise: %s", rb_show_on = "Advise again: %s", rb_hide_all = "all heroes",
-		rb_rc_hint = "Right click: buy, with Shift: quick buy",
+		rb_rc_hint = "Right click: buy · Shift: new quick buy · Ctrl+Shift: add",
 		rb_shop = "Panel in the shop",
 		rb_shop_tip = "Replaces the Dota guide\nwhile the shop is open",
 		rb_gpm = "%d / %d gold/min", rb_gpm_tip = "You / usual for this hero, role and rank", rb_wait_min = "%s more, ~%d min", rb_skill_at = "at level %d",
-		rb_buy = "Buy", rb_buy_part = "Buy a part", rb_buy_quick = "To quick buy", rb_buy_tip = "Left click: buy, with Shift: quick buy",
+		rb_buy = "Buy", rb_buy_part = "Buy a part", rb_buy_quick = "To quick buy", rb_buy_tip = "Left click: buy · Shift: new quick buy · Ctrl+Shift: add",
 		rb_hud = "Panel outside the shop",
 		rb_hud_tip = "Small panel on the screen\nwhile the shop is closed.\nDrag it anywhere with the mouse",
 		rb_shop_role_none = "Role is not known yet",
@@ -404,11 +405,11 @@ local localization = qLocalization.new({
 		rb_server = "Advice from server",
 		rb_server_tip = "Sends your Umbrella login and match data over HTTPS\nfor server advice and player statistics.",
 		rb_update = "Auto update",
-		rb_update_tip = "Downloads a new version outside a match\nfrom the server or from GitHub.\nInstalled version: " .. VERSION,
+		rb_update_tip = "Downloads a new version outside a match\nfrom the server or from GitHub.\nInstalled version: " .. RELEASE,
 		rb_update_now = "Update now",
 		rb_update_now_tip = "Checks for a new version and installs it right away,\neven during a match. All scripts reload.",
 		rb_update_busy = "Checking...",
-		rb_update_latest = "Up to date, version " .. VERSION,
+		rb_update_latest = "Up to date, version " .. RELEASE,
 		rb_update_failed = "Failed, try again",
 		rb_update_name = "Rename the file to ranked_builder.lua",
 		rb_skill = "Level up hint",
@@ -522,11 +523,11 @@ local localization = qLocalization.new({
 		rb_unseen = "У ВРАГОВ НЕВИДИМОСТЬ", rb_unseen_tip = "В команде нечем увидеть:",
 		rb_ransom_ok = "Выкуп %s: золота хватает", rb_ransom_low = "Выкуп %s: не хватает %s", rb_ransom_after = "Выкуп %s: после покупки не хватит %s",
 		rb_hidden = "СКРЫТО ТОБОЙ", rb_hidden_tip = "Нажми на предмет левой, чтобы снова его советовать", rb_hide_on = "Не советовать: %s", rb_show_on = "Снова советовать: %s", rb_hide_all = "всем героям",
-		rb_rc_hint = "ПКМ: купить · Shift+ПКМ: в квикбай",
+		rb_rc_hint = "ПКМ: купить · Shift: новый квикбай · Ctrl+Shift: добавить",
 		rb_shop = "Панель в магазине",
 		rb_shop_tip = "Заменяет гайд Доты,\nпока открыт магазин",
 		rb_gpm = "%d / %d золота/мин", rb_gpm_tip = "Ты / норма для героя, роли и ранга", rb_wait_min = "ещё %s, ~%d мин", rb_skill_at = "на %d уровне",
-		rb_buy = "Купить", rb_buy_part = "Купить деталь", rb_buy_quick = "В квикбай", rb_buy_tip = "ЛКМ: купить · Shift+ЛКМ: в квикбай",
+		rb_buy = "Купить", rb_buy_part = "Купить деталь", rb_buy_quick = "В квикбай", rb_buy_tip = "ЛКМ: купить · Shift: новый квикбай · Ctrl+Shift: добавить",
 		rb_hud = "Панель вне магазина",
 		rb_hud_tip = "Небольшая панель на экране,\nпока магазин закрыт.\nПеретаскивается мышкой куда угодно",
 		rb_shop_role_none = "Роль пока не определена",
@@ -538,11 +539,11 @@ local localization = qLocalization.new({
 		rb_server = "Советы с сервера",
 		rb_server_tip = "Передаёт логин Umbrella и данные матча по HTTPS\nдля рекомендаций и статистики игроков.",
 		rb_update = "Автообновление",
-		rb_update_tip = "Скачивает новую версию, пока ты не в матче,\nс сервера или с GitHub.\nСтоит версия " .. VERSION,
+		rb_update_tip = "Скачивает новую версию, пока ты не в матче,\nс сервера или с GitHub.\nСтоит версия " .. RELEASE,
 		rb_update_now = "Обновить сейчас",
 		rb_update_now_tip = "Ищет новую версию и сразу ставит её,\nдаже во время матча. Все скрипты перезагрузятся.",
 		rb_update_busy = "Проверяю...",
-		rb_update_latest = "Стоит последняя версия " .. VERSION,
+		rb_update_latest = "Стоит последняя версия " .. RELEASE,
 		rb_update_failed = "Не вышло, нажми ещё раз",
 		rb_update_name = "Назови файл ranked_builder.lua",
 		rb_skill = "Подсказка прокачки",
@@ -1101,6 +1102,8 @@ local function remaining(key, owned)
 	local left, cost, need = {}, state.items.cost[key] or 0, {}
 	for k, n in pairs(owned) do left[k] = n end
 	local function walk(item)
+		local recipe = "recipe_" .. item
+		if (state.items.cost[recipe] or 0) > 0 and not left[recipe] then need[#need + 1] = recipe end
 		for _, part in ipairs(state.items.parts[item] or {}) do
 			if (left[part] or 0) > 0 then
 				left[part] = left[part] - 1
@@ -2499,7 +2502,9 @@ local hide = { set = {} }
 do
 	if db.ranked_builder_hide == nil then db.ranked_builder_hide = {} end
 	hide.saved = db.ranked_builder_hide
-	for key, on in pairs(hide.saved:to_table()) do hide.set[key] = on and true or nil end
+	for key, on in pairs(hide.saved:to_table()) do
+		if type(key) == "string" and on then hide.set[key] = true end
+	end
 end
 
 function hide.toggle(key)
@@ -2510,7 +2515,7 @@ end
 function hide.list(hero)
 	local out = {}
 	for key in pairs(hide.set) do
-		local who, item = key:match("^(%d+)%.([%w_]+)$")
+		local who, item = key:match("^(%d+)_([%w_]+)$")
 		if who and (who == "0" or tonumber(who) == hero) then out[item] = true end
 	end
 	return out
@@ -3071,7 +3076,6 @@ do
 		ROLE_ICONS = { "safelane", "midlane", "offlane", "softsupport", "hardsupport" },
 		QB_PANELS = { "QuickBuyRows", "StickyItemSlotContainer" },
 		QB_FALLBACK = "quickbuy",
-		QB_KEYS = { Enum.ButtonCode.KEY_LCONTROL, Enum.ButtonCode.KEY_RCONTROL, Enum.ButtonCode.KEY_LSHIFT, Enum.ButtonCode.KEY_RSHIFT },
 	}
 
 	local C = {
@@ -3377,8 +3381,12 @@ do
 		return { x = pos.x, y = pos.y, w = w, h = h }
 	end
 
-	local function quick_buy(name)
-		Engine.SetQuickBuy(name, false)
+	local function held(left, right)
+		return Input.IsKeyDown(Enum.ButtonCode[left], true) or Input.IsKeyDown(Enum.ButtonCode[right], true)
+	end
+
+	local function quick_buy(name, replace)
+		Engine.SetQuickBuy(name, replace or false)
 		view_state.win.status = string.format(L("rb_status_quick"), item_title(name))
 	end
 
@@ -3390,7 +3398,7 @@ do
 		local gold = state.gold or 0
 		local cost, need = remaining(name, state.input and state.input.owned or STYLE.NONE)
 		local list = { name }
-		if cost > gold and #need > 0 then
+		if #need > 0 and (cost > gold or cost < item_cost(name)) then
 			table.sort(need, function(a, b) return item_cost(a) > item_cost(b) end)
 			list = {}
 			for _, part in ipairs(need) do
@@ -3698,12 +3706,12 @@ do
 			if col > 0 then ly = ly + ih + gap end
 		end
 		for i, who in ipairs({ state.hero or 0, 0 }) do
-			local by, on = ly + 2 + (i - 1) * 28, hide.set[who .. "." .. name]
+			local by, on = ly + 2 + (i - 1) * 28, hide.set[who .. "_" .. name]
 			local lit = hover_t("rc_hide" .. i, x + 12, by, w - 24, 24)
 			rect(x + 12, by, w - 24, 24, mix(C.SEG, C.SEG_ON, lit), 6)
 			local label = string.format(L(on and "rb_show_on" or "rb_hide_on"), who == 0 and L("rb_hide_all") or hero_title(who))
 			text(fonts.w600, 11, fit(fonts.w600, 11, label, w - 40), x + w / 2, by + 5, on and C.ACCENT or C.TEXT, "center")
-			button("hide", x + 12, by, w - 24, 24, who .. "." .. name)
+			button("hide", x + 12, by, w - 24, 24, who .. "_" .. name)
 		end
 		text(fonts.w500, 10, L("rb_rc_hint"), x + 12, ly + 60, C.DIM)
 		G.alpha = saved
@@ -4180,16 +4188,31 @@ end
 			local ability = hero and NPC.GetAbility(hero, name)
 			return ability and Ability.CanBeUpgraded(ability)
 		end
-		local first
+		local wish = state.rank and state.hero and shop.point_odds(state.rank, state.hero, hero)[1]
+		if wish and not wish.few and wish.share >= 50 and (ready(wish.name) or Hero.GetAbilityPoints(hero) == 0) then
+			for _, point in ipairs(guide.path) do
+				if point.row.name == wish.name and point.rank == shop.level(hero, wish.name) + 1 then return point end
+			end
+			for _, pair in ipairs(guide.talents) do
+				for _, row in ipairs(pair) do
+					if row.name == wish.name then return { row = row, talent = true } end
+				end
+			end
+		end
+		local first, due
 		for _, point in ipairs(guide.path) do
 			if point.rank == shop.level(hero, point.row.name) + 1 then
 				first = first or point
 				if ready(point.row.name) then
-					if point.level <= level then return point end
+					if point.level <= level then
+						if Ability.IsUltimate(NPC.GetAbility(hero, point.row.name)) then return point end
+						due = due or point
+					end
 					spare = spare or point
 				end
 			end
 		end
+		if due then return due end
 		for tier, pair in ipairs(guide.talents) do
 			if #pair == 2 and level >= 5 + tier * 5 and shop.level(hero, pair[1].name) + shop.level(hero, pair[2].name) == 0 then
 				local pick = pair[shop.best_talent(pair)]
@@ -4208,16 +4231,19 @@ end
 		if book.hero ~= id then
 			local _, at = book.body:find("\n" .. id .. "\t", 1, true)
 			local names, rows = (at and book.body:match("^[^\n]*", at + 1) or ""):match("^([^\t]*)\t(.*)$")
-			book.hero, book.names, book.rows = id, {}, rows or ""
+			book.hero, book.names, book.rows, book.out = id, {}, rows or "", nil
 			for name in (names or ""):gmatch("[^,]+") do book.names[#book.names + 1] = name end
 		end
 		local levels = map(book.names, function(name) return shop.level(hero, name) end)
-		local _, at = book.rows:find(";" .. table.concat(levels) .. " ", 1, true)
+		local key = table.concat(levels)
+		if book.out and book.key == key and book.lang == L("rb_odds") then return book.out end
+		local _, at = book.rows:find(";" .. key .. " ", 1, true)
 		local out = {}
+		book.key, book.lang, book.out = key, L("rb_odds"), out
 		for n, share, wins in (at and book.rows:match("^[^;]*", at + 1) or ""):gmatch("(%d+):(%d+):(%d+)") do
 			local few = tonumber(wins) == 0
 			out[#out + 1] = {
-				name = book.names[tonumber(n) + 1],
+				name = book.names[tonumber(n) + 1], share = tonumber(share), few = few,
 				line = string.format(L(few and "rb_odds_few" or "rb_odds"), tonumber(share), not few and tonumber(wins) or nil),
 			}
 		end
@@ -4738,12 +4764,8 @@ end
 					s.off = false
 					view_state.anim.shop = 0
 				elseif b.kind == "item" then
-					local mod = false
-					for _, k in ipairs(STYLE.QB_KEYS) do
-						if Input.IsKeyDown(k, true) then mod = true end
-					end
-					if mod then
-						quick_buy(b.value)
+					if held("KEY_LSHIFT", "KEY_RSHIFT") then
+						quick_buy(b.value, not held("KEY_LCONTROL", "KEY_RCONTROL"))
 					elseif not left then
 						shop.buy(b.value)
 					else
@@ -5471,10 +5493,10 @@ end
 		for i = still and #hud.buttons or 0, 1, -1 do
 			local b = hud.buttons[i]
 			if cursor_in(b.x1, b.y1, b.x2, b.y2) then
-				local quick = hud.offer(b.value) == "rb_buy_quick"
-				for _, k in ipairs(STYLE.QB_KEYS) do quick = quick or Input.IsKeyDown(k, true) end
+				local shift = held("KEY_LSHIFT", "KEY_RSHIFT")
+				local quick = shift or hud.offer(b.value) == "rb_buy_quick"
 				log("panel click " .. b.value .. (quick and ", quick buy" or ", buy"))
-				if quick then quick_buy(b.value) else shop.buy(b.value) end
+				if quick then quick_buy(b.value, shift and not held("KEY_LCONTROL", "KEY_RCONTROL")) else shop.buy(b.value) end
 				break
 			end
 		end

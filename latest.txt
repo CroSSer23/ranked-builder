@@ -1,4 +1,4 @@
-2
+3
 catalog.txt	e47ae3b5364a8459	1
 roles.txt	9283371666a41cb9	1
 answers.txt	f2b06c9d789dc8e6	1
@@ -24,4 +24,4 @@ odds_4.txt	8db021fafa4cecc7	1
 odds_5.txt	b68a18ec4e2f6607	1
 odds_6.txt	cd8c230684dc023e	1
 odds_7.txt	dd95e74ee7a0a2ef	1
-ranked_builder.lua	91ab1bbaede41811	2
+ranked_builder.lua	b8f4017b0b86a86d	3
