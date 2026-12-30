@@ -1,0 +1,531 @@
+I	abyssal_blade	6150	1	basher,dragon_lance	208
+I	aegis	0	0		117
+I	aeon_disk	3000	1	vitality_booster,energy_booster	256
+I	aether_lens	2100	1	energy_booster,void_stone	232
+I	aghanims_shard	1400	0		609
+I	aghanims_shard_roshan	1400	0		725
+I	ancient_guardian	0	0		1156
+I	ancient_janggo	1625	0	headdress,belt_of_strength,wind_lace	185
+I	angels_demise	5600	1	phylactery,soul_booster	1808
+I	apex	0	0		366
+I	arcane_blink	6800	1	blink,mystic_staff	604
+I	arcane_boots	1500	0	boots,ring_of_basilius,wizard_hat	180
+I	arcane_ring	0	0		349
+I	armlet	2500	1	helm_of_iron_will,gloves,blades_of_attack	151
+I	ascetic_cap	0	0		825
+I	ash_legion_shield	0	0		1717
+I	assault	5125	1	buckler,hyperstone,platemail	112
+I	avianas_feather	0	0		1160
+I	ballista	0	0		367
+I	balmhook	0	0		1917
+I	basher	2875	1	mithril_hammer,belt_of_strength	143
+I	belt_of_strength	450	0		17
+I	berserkers_hood	0	0		1881
+I	berserkers_sabatons	5950	1	phase_boots,armlet	1953
+I	bfury	3900	1	pers,broadsword,broadsword,quelling_blade	145
+I	black_grimoire	0	0		1440
+I	black_king_bar	4050	1	mithril_hammer,ogre_axe	116
+I	black_powder_bag	0	0		834
+I	blade_mail	2350	1	broadsword,splintmail	127
+I	blade_of_alacrity	1000	0		22
+I	blades_of_attack	450	0		2
+I	blight_stone	300	0		240
+I	blink	2250	1		1
+I	blitz_knuckles	1000	0		485
+I	blood_grenade	50	0		1123
+I	bloodslinger	925	0	sobi_mask,mantle,mantle,blood_grenade	1942
+I	bloodstone	4700	1	veil_of_discord,soul_booster	121
+I	bloodthorn	6250	1	orchid,oblivion_staff	250
+I	book_of_shadows	0	0		677
+I	boots	500	0		29
+I	boots_of_bearing	4225	1	tranquil_boots,ancient_janggo,ring_of_tarrasque	931
+I	boots_of_elves	450	0		18
+I	bottle	675	0		41
+I	bottomless_chalice	0	0		1000
+I	bracer	505	0	circlet,gauntlets	73
+I	branches	55	0		16
+I	brick	0	0		1916
+I	broadsword	1000	0		3
+I	broom_handle	0	0		355
+I	buckler	425	0	ring_of_protection	86
+I	bullwhip	0	0		680
+I	butterfly	5000	1	eagle,talisman_of_evasion,quarterstaff	139
+I	caduceus	5400	1	force_staff,phylactery	1955
+I	caster_rapier	5600	1		1801
+I	ceremonial_robe	0	0		676
+I	chainmail	500	0		4
+I	chasm_stone	900	0		1872
+I	cheese	1000	0		33
+I	chipped_vest	0	0		565
+I	circlet	155	0		20
+I	clarity	60	0		38
+I	claszian_timepiece	0	0		1884
+I	claymore	1350	0		5
+I	cloak	900	0		31
+I	cloak_of_flames	0	0		574
+I	clumsy_net	0	0		360
+I	conjurers_catalyst	0	0		1864
+I	consecrated_wraps	2600	1	vitality_booster,shawl,crown	1854
+I	cornucopia	1200	0		1125
+I	courier	50	0		45
+I	craggy_coat	0	0		298
+I	crellas_crozier	4800	1	ghost,soul_booster	1856
+I	crimson_guard	3725	1	vanguard,buckler,helm_of_iron_will	242
+I	crippling_crossbow	0	0		1601
+I	crown	450	0		261
+I	cyclone	2600	1	staff_of_wizardry,void_stone,wind_lace	100
+I	dagger_of_ristul	0	0		1077
+I	dagon	3000	1	point_booster,crown,wizard_hat	104
+I	dagon_2	4100	1		201
+I	dagon_3	5200	1		202
+I	dagon_4	6300	1		203
+I	dagon_5	7400	1		204
+I	dandelion_amulet	0	0		2190
+I	defiant_shell	0	0		950
+I	demon_edge	2200	1		51
+I	demonicon	0	0		370
+I	desolator	3500	1	mithril_hammer,mithril_hammer,blight_stone	168
+I	devastator	5975	1	witch_blade,mystic_staff	1806
+I	dezun_bloodrite	0	0		1642
+I	diadem	1000	0		1122
+I	diffusal_blade	2500	1	blade_of_alacrity,robe	174
+I	diffusal_blade_2	3850	1	diffusal_blade,recipe_diffusal_blade	196
+I	disperser	6100	1	diffusal_blade,eagle	1097
+I	divine_regalia	0	0		1644
+I	divine_regalia_broken	0	0		1645
+I	dormant_curio	0	0		1638
+I	doubloon	0	0		1803
+I	dragon_lance	2000	1	blade_of_alacrity,belt_of_strength	236
+I	dragon_scale	0	0		358
+I	duelist_gloves	0	0		2097
+I	dust	80	0		40
+I	eagle	2800	1		52
+I	echo_sabre	2700	1	ogre_axe,broadsword,void_stone	252
+I	eldwurms_edda	0	0		1850
+I	elixer	0	0		302
+I	elven_tunic	0	0		573
+I	enchanted_mango	65	0		216
+I	enchanted_quiver	0	0		361
+I	enchanters_bauble	0	0		1862
+I	energy_booster	800	0		59
+I	enhancement_alert	0	0		1584
+I	enhancement_audacious	0	0		1581
+I	enhancement_boundless	0	0		1590
+I	enhancement_brawny	0	0		1585
+I	enhancement_crude	0	0		1589
+I	enhancement_curious	0	0		1651
+I	enhancement_dominant	0	0		1648
+I	enhancement_evolved	0	0		1596
+I	enhancement_feverish	0	0		1587
+I	enhancement_fierce	0	0		1647
+I	enhancement_fleetfooted	0	0		1588
+I	enhancement_greedy	0	0		1593
+I	enhancement_hulking	0	0		1866
+I	enhancement_keen_eyed	0	0		1595
+I	enhancement_manic	0	0		1867
+I	enhancement_mystical	0	0		1583
+I	enhancement_nimble	0	0		1874
+I	enhancement_quickened	0	0		1577
+I	enhancement_restorative	0	0		1649
+I	enhancement_thick	0	0		1650
+I	enhancement_timeless	0	0		1592
+I	enhancement_titanic	0	0		1597
+I	enhancement_tough	0	0		1586
+I	enhancement_vampiric	0	0		1594
+I	enhancement_vast	0	0		1576
+I	enhancement_vital	0	0		1865
+I	enhancement_wise	0	0		1591
+I	essence_distiller	1775	0	urn_of_shadows,chainmail,wizard_hat	1852
+I	essence_ring	0	0		359
+I	eternal_shroud	3900	1	cloak,ogre_axe,vitality_booster	692
+I	ethereal_blade	5200	1	ultimate_orb,ghost	176
+I	ex_machina	0	0		374
+I	eye_of_the_vizier	0	0		990
+I	faded_broach	0	0		375
+I	faerie_fire	65	0		237
+I	falcon_blade	1125	0	blades_of_attack,fluffy_hat,sobi_mask	596
+I	fallen_sky	0	0		371
+I	famango	0	0		4204
+I	flask	100	0		39
+I	flayers_bota	0	0		1721
+I	flicker	0	0		335
+I	fluffy_hat	250	0		593
+I	flying_courier	100	0		286
+I	foragers_health	0	0		1869
+I	foragers_kit	0	0		1868
+I	foragers_mana	0	0		1871
+I	foragers_stats	0	0		1870
+I	force_boots	0	0		291
+I	force_field	0	0		829
+I	force_staff	2200	1	staff_of_wizardry,fluffy_hat	102
+I	furion_gold_bag	0	0		1652
+I	fusion_rune	0	0		313
+I	gale_guard	0	0		1602
+I	gauntlets	140	0		13
+I	gem	900	0		30
+I	ghost	1500	0		37
+I	giant_maul	0	0		1643
+I	giants_ring	0	0		678
+I	glimmer_cape	2150	1	shadow_amulet,shawl	254
+I	gloves	450	0		25
+I	gossamer_cape	0	0		2193
+I	great_famango	0	0	famango,famango,famango	4205
+I	greater_crit	5200	1	lesser_crit,demon_edge	141
+I	greater_faerie_fire	0	0		299
+I	greater_famango	0	0	great_famango,great_famango	4206
+I	greater_mango	0	0		295
+I	grisgris	0	0		1441
+I	grove_bow	0	0		288
+I	guardian_greaves	4350	1	arcane_boots,mekansm	231
+I	gungir	4650	1	rod_of_atos,point_booster,chasm_stone	1466
+I	gunpowder_gauntlets	0	0		1603
+I	hand_of_midas	2200	1	gloves	65
+I	harmonizer	0	0		1863
+I	harpoon	4700	1	echo_sabre,dragon_lance	939
+I	havoc_hammer	0	0		364
+I	headdress	425	0	ring_of_regen	94
+I	heart	5300	1	reaver,ring_of_tarrasque	114
+I	heavens_halberd	2400	1	ogre_axe,helm_of_iron_will	210
+I	heavy_blade	0	0		837
+I	helm_of_iron_will	975	0		6
+I	helm_of_the_dominator	2550	1	helm_of_iron_will,crown	164
+I	helm_of_the_hivemind	0	0		1911
+I	helm_of_the_overlord	5650	1	helm_of_the_dominator,ultimate_orb	635
+I	helm_of_the_undying	0	0		327
+I	holy_locket	2250	1	magic_wand,crown	269
+I	hood_of_defiance	0	0		131
+I	horizon	0	0		312
+I	horn_of_battle	0	0		1950
+I	horn_of_battle_greater	0	0		1951
+I	hurricane_pike	4550	1	force_staff,dragon_lance	263
+I	hydras_breath	5900	1	specialists_array,dragon_lance,orb_of_venom,	1858
+I	hyperstone	2000	1		55
+I	idol_of_screeauk	0	0		1720
+I	illusionsts_cape	0	0		363
+I	imp_claw	0	0		334
+I	infused_raindrop	225	0		265
+I	invis_sword	3250	1	claymore,blitz_knuckles,shadow_amulet	152
+I	iron_talon	0	0	quelling_blade,ring_of_protection	239
+I	ironwood_tree	0	0		304
+I	javelin	900	0		7
+I	jidi_pollen_bag	0	0		1640
+I	kaya	2000	1	staff_of_wizardry,robe	259
+I	kaya_and_sange	4000	1	kaya,sange	273
+I	keen_optic	0	0		287
+I	kobold_cup	0	0		1637
+I	lance_of_pursuit	0	0		946
+I	lesser_crit	2000	1	claymore,blades_of_attack	149
+I	lifesteal	900	0		26
+I	light_collector	0	0		1167
+I	lotus_orb	3850	1	pers,platemail,energy_booster	226
+I	madstone_bundle	0	0		1609
+I	maelstrom	2950	1	mithril_hammer,gloves	166
+I	mage_slayer	3100	1	pers,cloak,blades_of_attack,orb_of_venom	598
+I	magic_stick	200	0		34
+I	magic_wand	460	0	magic_stick,branches,branches	36
+I	magnifying_monocle	0	0		1607
+I	mana_draught	0	0		1599
+I	mango_tree	0	0		328
+I	manta	4550	1	yasha,diadem	147
+I	mantle	140	0		15
+I	martyrs_plate	0	0		2192
+I	mask_of_madness	1800	0	lifesteal,quarterstaff	172
+I	mechanical_arm	0	0		849
+I	medallion_of_courage	0	0	chainmail,sobi_mask,blight_stone	187
+I	mekansm	1775	0	headdress,chainmail	79
+I	metamorphic_mandible	0	0		1719
+I	meteor_hammer	2750	1	kaya,crown	223
+I	mind_breaker	0	0		309
+I	miniboss_minion_summoner	0	0		1610
+I	minotaur_horn	0	0		377
+I	mirror_shield	0	0		301
+I	misericorde	0	0		828
+I	mithril_hammer	1600	0		8
+I	mjollnir	5500	1	maelstrom,hyperstone	158
+I	monkey_king_bar	5000	1	demon_edge,blitz_knuckles,quarterstaff	135
+I	moon_shard	4000	1	hyperstone,hyperstone	247
+I	muertas_gun	0	0		1090
+I	mutation_tombstone	0	0		1028
+I	mysterious_hat	0	0		589
+I	mystic_staff	2800	1		58
+I	necronomicon	2700	1	staff_of_wizardry,belt_of_strength	106
+I	necronomicon_2	3950	1	necronomicon,recipe_necronomicon	193
+I	necronomicon_3	5200	1	necronomicon_2,recipe_necronomicon	194
+I	nemesis_curse	0	0		1159
+I	nether_shawl	0	0		357
+I	ninja_gear	0	0		362
+I	nothl_sigil	0	0		1883
+I	null_talisman	505	0	circlet,mantle	77
+I	nullifier	4350	1	relic,splintmail	225
+I	oblivion_staff	1625	0	blitz_knuckles,robe,sobi_mask	67
+I	occult_bracelet	0	0		947
+I	ocean_heart	0	0		354
+I	octarine_core	5100	1	soul_booster,tiara_of_selemene,	235
+I	ofrenda	0	0		4300
+I	ofrenda_pledge	0	0		4302
+I	ofrenda_shovel	0	0		4301
+I	ogre_axe	1000	0		21
+I	ogre_seal_totem	0	0		949
+I	orb_of_corrosion	880	0	orb_of_frost,blight_stone,slippers,slippers	569
+I	orb_of_destruction	0	0		378
+I	orb_of_frost	300	0		1575
+I	orb_of_venom	350	0		181
+I	orchid	3275	1	oblivion_staff,claymore	98
+I	outworld_staff	0	0		1641
+I	overwhelming_blink	6800	1	blink,reaver	600
+I	paintball	0	0		835
+I	paladin_sword	0	0		376
+I	panic_button	0	0		365
+I	partisans_brand	0	0		1873
+I	pavise	1250	0	wizard_hat,fluffy_hat,ring_of_protection	1128
+I	penta_edged_sword	0	0		638
+I	pers	1400	0	ring_of_health,void_stone	69
+I	phase_boots	1450	0	boots,chainmail,blades_of_attack	50
+I	philosophers_stone	0	0		290
+I	phoenix_ash	0	0		293
+I	phylactery	2600	1	pers,diadem	1107
+I	pipe	3725	1	ring_of_tarrasque,cloak,shawl,	90
+I	pirate_hat	0	0		372
+I	platemail	1400	0		9
+I	pocket_roshan	1000	0		1032
+I	pocket_tower	0	0		1030
+I	pogo_stick	0	0		840
+I	point_booster	1200	0		60
+I	polliwog_charm	0	0		1606
+I	poor_mans_shield	0	0		71
+I	possessed_mask	0	0		577
+I	power_treads	1400	0	boots,gloves,belt_of_strength	63
+I	princes_knife	0	0		325
+I	prophets_pendulum	0	0		1860
+I	psychic_headband	0	0		675
+I	pupils_gift	0	0		306
+I	pyrrhic_cloak	0	0		1608
+I	quarterstaff	900	0		10
+I	quelling_blade	100	0		11
+I	quickening_charm	0	0		289
+I	quicksilver_amulet	0	0		686
+I	radiance	4700	1	relic,talisman_of_evasion	137
+I	rapier	5600	1	relic,demon_edge	133
+I	rattlecage	0	0		1168
+I	reaver	2800	1		53
+I	recipe_abyssal_blade	1275	0		207
+I	recipe_aeon_disk	1200	0		255
+I	recipe_aether_lens	600	0		233
+I	recipe_ancient_janggo	525	0		184
+I	recipe_arcane_blink	1750	0		606
+I	recipe_arcane_boots	325	0		179
+I	recipe_armlet	625	0		150
+I	recipe_assault	1300	0		111
+I	recipe_basher	825	0		142
+I	recipe_berserkers_sabatons	2000	0		1952
+I	recipe_bfury	400	0		144
+I	recipe_black_king_bar	1450	0		115
+I	recipe_blade_mail	400	0		126
+I	recipe_bloodslinger	420	0		1941
+I	recipe_bloodthorn	1350	0		245
+I	recipe_bracer	210	0		72
+I	recipe_buckler	250	0		85
+I	recipe_caduceus	600	0		1954
+I	recipe_consecrated_wraps	700	0		1853
+I	recipe_crellas_crozier	300	0		1855
+I	recipe_crimson_guard	625	0		243
+I	recipe_cyclone	675	0		99
+I	recipe_dagon	1100	0		103
+I	recipe_devastator	400	0		1805
+I	recipe_diffusal_blade	1050	0		173
+I	recipe_disperser	800	0		1096
+I	recipe_dragon_lance	550	0		234
+I	recipe_essence_distiller	150	0		1851
+I	recipe_eternal_shroud	900	0		691
+I	recipe_ethereal_blade	900	0		175
+I	recipe_falcon_blade	250	0		599
+I	recipe_force_staff	950	0		101
+I	recipe_glimmer_cape	800	0		253
+I	recipe_greater_crit	1000	0		140
+I	recipe_guardian_greaves	1075	0		230
+I	recipe_gungir	300	0		1565
+I	recipe_hand_of_midas	1750	0		64
+I	recipe_headdress	250	0		93
+I	recipe_heart	800	0		113
+I	recipe_heavens_halberd	425	0		209
+I	recipe_helm_of_the_dominator	1125	0		163
+I	recipe_helm_of_the_overlord	300	0		633
+I	recipe_holy_locket	1340	0		268
+I	recipe_hurricane_pike	350	0		262
+I	recipe_hydras_breath	1000	0		1857
+I	recipe_iron_talon	125	0		238
+I	recipe_kaya	550	0		258
+I	recipe_lesser_crit	200	0		148
+I	recipe_lotus_orb	250	0		221
+I	recipe_maelstrom	900	0		165
+I	recipe_magic_wand	150	0		35
+I	recipe_manta	1550	0		146
+I	recipe_mekansm	850	0		78
+I	recipe_meteor_hammer	300	0		222
+I	recipe_mjollnir	550	0		157
+I	recipe_monkey_king_bar	900	0		134
+I	recipe_necronomicon	1250	0		105
+I	recipe_null_talisman	210	0		76
+I	recipe_octarine_core	400	0		228
+I	recipe_orchid	300	0		97
+I	recipe_overwhelming_blink	1750	0		608
+I	recipe_pavise	575	0		1127
+I	recipe_phylactery	200	0		1106
+I	recipe_pipe	675	0		89
+I	recipe_refresher	1600	0		109
+I	recipe_ring_of_basilius	250	0		87
+I	recipe_rod_of_atos	250	0		205
+I	recipe_sange	550	0		161
+I	recipe_sheepstick	700	0		95
+I	recipe_shivas_guard	1250	0		118
+I	recipe_silver_edge	250	0		248
+I	recipe_skypiercer	300	0		1947
+I	recipe_solar_crest	600	0		227
+I	recipe_soul_ring	350	0		177
+I	recipe_specialists_array	550	0		1715
+I	recipe_sphere	600	0		122
+I	recipe_spirit_vessel	850	0		266
+I	recipe_starforge	450	0		1945
+I	recipe_swift_blink	1750	0		607
+I	recipe_travel_boots	2000	0		47
+I	recipe_trident	1	0		275
+I	recipe_ultimate_scepter_2	1600	0		270
+I	recipe_urn_of_shadows	370	0		91
+I	recipe_veil_of_discord	350	0		189
+I	recipe_wind_waker	1400	0		612
+I	recipe_witch_blade	650	0		533
+I	recipe_wraith_band	210	0		74
+I	recipe_wraith_pact	400	0		907
+I	recipe_yasha	550	0		169
+I	red_ledger	0	0		1880
+I	refresher	5000	1	ring_of_tarrasque,tiara_of_selemene	110
+I	refresher_shard	1000	0		260
+I	relic	3400	1		54
+I	repair_kit	0	0		308
+I	revenants_brooch	0	0		911
+I	riftshadow_prism	0	0		1718
+I	ring_of_aquila	0	0		212
+I	ring_of_basilius	425	0	sobi_mask	88
+I	ring_of_health	700	0		56
+I	ring_of_protection	175	0		12
+I	ring_of_regen	175	0		27
+I	ring_of_tarrasque	1700	0		279
+I	rippers_lash	0	0		1600
+I	ristuls_devotion	3800	1	vladmir,splintmail,voodoo_mask	1944
+I	river_painter	0	0		1021
+I	river_painter2	0	0		1022
+I	river_painter3	0	0		1023
+I	river_painter4	0	0		1024
+I	river_painter5	0	0		1025
+I	river_painter6	0	0		1026
+I	river_painter7	0	0		1027
+I	robe	450	0		19
+I	rod_of_atos	2250	1	staff_of_wizardry,vitality_booster	206
+I	roshans_banner	0	0		1804
+I	royal_jelly	0	0		305
+I	royale_with_cheese	2	0		1154
+I	safety_bubble	0	0		1157
+I	sange	2000	1	ogre_axe,belt_of_strength	162
+I	sange_and_yasha	4000	1	sange,yasha	154
+I	satanic	5050	1	reaver,claymore,lifesteal	156
+I	searing_signet	0	0		1604
+I	seeds_of_serenity	0	0		945
+I	seer_stone	0	0		294
+I	serrated_shiv	0	0		1605
+I	shadow_amulet	900	0		215
+I	shawl	450	0		1848
+I	sheepstick	5200	1	mystic_staff,tiara_of_selemene	96
+I	shivas_guard	4500	1	platemail,splintmail,chasm_stone	119
+I	silver_edge	5700	1	invis_sword,demon_edge	249
+I	sisters_shroud	0	0		1639
+I	skadi	5900	1	ultimate_orb,ultimate_orb,orb_of_frost	160
+I	skypiercer	6000	1	heavens_halberd,sange,talisman_of_evasion	1948
+I	slippers	140	0		14
+I	smoke_of_deceit	50	0		188
+I	sobi_mask	175	0		28
+I	solar_crest	2575	1	pavise,chainmail,wind_lace	229
+I	soul_booster	3000	1	point_booster,vitality_booster,energy_booster	129
+I	soul_ring	805	0	ring_of_protection,gauntlets,gauntlets	178
+I	spark_of_courage	0	0		1124
+I	specialists_array	2550	1	blade_of_alacrity,broadsword	1076
+I	spell_prism	0	0		311
+I	spellslinger	0	0		1859
+I	sphere	4800	1	pers,ultimate_orb,	123
+I	spider_legs	0	0		326
+I	spirit_vessel	2725	1	urn_of_shadows,diadem	267
+I	splintmail	950	0		1847
+I	spy_gadget	0	0		336
+I	staff_of_wizardry	1000	0		23
+I	starforge	6000	1	meteor_hammer,ultimate_orb	1946
+I	stone_of_recall	0	0		1949
+I	stonefeather_satchel	0	0		1861
+I	stormcrafter	0	0		585
+I	stout_shield	100	0		182
+I	stygian_desolator	0	0		292
+I	super_blink	0	0		1029
+I	swift_blink	6800	1	blink,eagle	603
+I	talisman_of_evasion	1300	0		32
+I	tango	90	0		44
+I	tango_single	30	0		241
+I	the_leveller	0	0		379
+I	third_eye	0	0		310
+I	tiara_of_selemene	1700	0		1802
+I	tidehunter_fish	0	0		1875
+I	tier1_token	0	0		2091
+I	tier2_token	0	0		2092
+I	tier3_token	0	0		2093
+I	tier4_token	0	0		2094
+I	tier5_token	0	0		2095
+I	timeless_relic	0	0		300
+I	titan_sliver	0	0		381
+I	tome_of_aghanim	0	0		307
+I	tome_of_knowledge	75	0		257
+I	tpscroll	100	0		46
+I	tranquil_boots	900	0	boots,wind_lace,ring_of_regen	214
+I	travel_boots	2500	1	boots	48
+I	travel_boots_2	4500	1	travel_boots,recipe_travel_boots	220
+I	trickster_cloak	0	0		571
+I	trident	6001	1	kaya,sange,yasha,	369
+I	trusty_shovel	0	0		356
+I	ultimate_orb	2800	1		24
+I	ultimate_scepter	4200	1	point_booster,staff_of_wizardry,ogre_axe,blade_of_alacrity	108
+I	ultimate_scepter_2	5800	1	ultimate_scepter	271
+I	ultimate_scepter_roshan	5800	1		727
+I	unrelenting_eye	0	0		1598
+I	unstable_wand	0	0		838
+I	unwavering_condition	0	0		1161
+I	urn_of_shadows	875	0	sobi_mask,ring_of_protection,circlet,	92
+I	vambrace	0	0		331
+I	vampire_fangs	0	0		297
+I	vanguard	1700	0	vitality_booster,ring_of_health	125
+I	veil_of_discord	1700	0	voodoo_mask,robe,fluffy_hat	190
+I	vile_phial	0	0		1882
+I	vindicators_axe	0	0		2096
+I	vitality_booster	1000	0		61
+I	vladmir	2200	1	buckler,ring_of_basilius,lifesteal,blades_of_attack	81
+I	void_stone	700	0		57
+I	voodoo_mask	650	0		473
+I	ward_dispenser	50	0	ward_sentry,ward_observer	218
+I	ward_observer	0	0		42
+I	ward_sentry	50	0		43
+I	weighted_dice	0	0		1716
+I	whisper_of_the_dread	0	0		1158
+I	wind_lace	225	0		244
+I	wind_waker	6800	1	cyclone,mystic_staff	610
+I	witch_blade	2775	1	oblivion_staff,chainmail	534
+I	witless_shako	0	0		330
+I	wizard_hat	250	0		1849
+I	woodland_striders	0	0		368
+I	wraith_band	505	0	circlet,slippers	75
+I	wraith_pact	3800	1	vladmir,point_booster	908
+I	yasha	2000	1	blade_of_alacrity,boots_of_elves	170
+I	yasha_and_kaya	4000	1	yasha,kaya	277
+R	9	75,43	bloodthorn,orchid	manta,cyclone,black_king_bar
+R	8	44	butterfly,talisman_of_evasion	monkey_king_bar,bloodthorn
+R	9	2,7,16,49,97	arcane_blink,blink,overwhelming_blink,swift_blink	force_staff,glimmer_cape
+R	8	25,26,22,45,52,101	dagon,dagon_2,dagon_3,dagon_4,dagon_5,ethereal_blade	pipe,glimmer_cape,black_king_bar
+R	8	4,27,35,18	abyssal_blade,sheepstick	sphere,lotus_orb
+R	7	36,54,73,98,99	bloodstone,heart,satanic	spirit_vessel,shivas_guard,skadi
+R	9	32,62,63	glimmer_cape,invis_sword,shadow_amulet,silver_edge	dust,ward_sentry
+R	7	6,8,42,70,95	desolator,greater_crit,mask_of_madness,moon_shard,rapier	ghost,heavens_halberd,assault
+R	8	12,89,109		mjollnir,radiance,shivas_guard
