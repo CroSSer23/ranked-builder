@@ -1,8 +1,10 @@
-3
+6
+release	2.2
 catalog.txt	e47ae3b5364a8459	1
 roles.txt	9283371666a41cb9	1
 answers.txt	f2b06c9d789dc8e6	1
 draft.txt	864f131b98e8d86a	1
+lanes.txt	258f66f392a614ff	6
 skills_1.txt	ee758420956f1196	1
 skills_2.txt	0f3be194b4141651	1
 skills_3.txt	6f8441e67bf78246	1
@@ -24,4 +26,4 @@ odds_4.txt	8db021fafa4cecc7	1
 odds_5.txt	b68a18ec4e2f6607	1
 odds_6.txt	cd8c230684dc023e	1
 odds_7.txt	dd95e74ee7a0a2ef	1
-ranked_builder.lua	b8f4017b0b86a86d	3
+ranked_builder.lua	40d427d0802c6291	6

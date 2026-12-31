@@ -1,5 +1,5 @@
-local VERSION = 3
-local RELEASE = "2.1"
+local VERSION = 6
+local RELEASE = "2.2"
 --[[
      ~ qLocalization
      ~ automatic localization wrapper for Lua menu interfaces
@@ -320,7 +320,7 @@ end)()
 local localization = qLocalization.new({
 	en = {
 		rb_group_main = "Main",
-		rb_group_look = "Panel",
+		rb_group_look = "What to show",
 		rb_enable = "Enable",
 		rb_enable_tip = "Item build from a neural network\ntrained on matches of your rank",
 		rb_gear_extra = "Extra",
@@ -349,9 +349,6 @@ local localization = qLocalization.new({
 		rb_role_5 = "Hard support",
 		rb_foes = "COUNTER ITEMS",
 		rb_control = "TEAM LACKS CONTROL", rb_control_tip = "allies with a reliable stun: %d",
-		rb_foes_tip = "Items against enemy heroes\nand the items they have shown",
-		rb_why = "Reasons",
-		rb_why_tip = "Shows which enemies made the network\npick the item",
 		rb_scale = "Size",
 		rb_odds = "bought by %d%%, wins %d%%",
 		rb_odds_few = "bought by %d%%, few games",
@@ -390,11 +387,11 @@ local localization = qLocalization.new({
 		rb_ransom_ok = "Buyback %s: enough gold", rb_ransom_low = "Buyback %s: %s short", rb_ransom_after = "Buyback %s: %s short after this purchase",
 		rb_hidden = "HIDDEN BY YOU", rb_hidden_tip = "Left click the item to advise it again", rb_hide_on = "Do not advise: %s", rb_show_on = "Advise again: %s", rb_hide_all = "all heroes",
 		rb_rc_hint = "Right click: buy · Shift: new quick buy · Ctrl+Shift: add",
-		rb_shop = "Panel in the shop",
+		rb_shop = "Build in the shop",
 		rb_shop_tip = "Replaces the Dota guide\nwhile the shop is open",
 		rb_gpm = "%d / %d gold/min", rb_gpm_tip = "You / usual for this hero, role and rank", rb_wait_min = "%s more, ~%d min", rb_skill_at = "at level %d",
 		rb_buy = "Buy", rb_buy_part = "Buy a part", rb_buy_quick = "To quick buy", rb_buy_tip = "Left click: buy · Shift: new quick buy · Ctrl+Shift: add",
-		rb_hud = "Panel outside the shop",
+		rb_hud = "Small panel outside the shop",
 		rb_hud_tip = "Small panel on the screen\nwhile the shop is closed.\nDrag it anywhere with the mouse",
 		rb_shop_role_none = "Role is not known yet",
 		rb_shop_soon = "OFTEN BOUGHT NOW",
@@ -412,6 +409,9 @@ local localization = qLocalization.new({
 		rb_update_latest = "Up to date, version " .. RELEASE,
 		rb_update_failed = "Failed, try again",
 		rb_update_name = "Rename the file to ranked_builder.lua",
+		rb_update_out = "Version %s is out: settings, gear next to auto update",
+		rb_update_later = "Version %s is out, installs after the match",
+		rb_update_done = "Updated to version %s",
 		rb_skill = "Level up hint",
 		rb_skill_tip = "Shows the ability to level\nabove the ability bar\nwhile you have a free point",
 		rb_level = "Level up",
@@ -426,13 +426,10 @@ local localization = qLocalization.new({
 		rb_draft_rest = "Best of the others",
 		rb_draft_none = "None of your heroes fit this role",
 		rb_draft = "Draft", rb_draft_top = "Top",
-		rb_draft_tip = "Win chance and heroes to pick\nwhile the draft goes on",
+		rb_draft_tip = "Win chance, heroes to pick for you and the team,\nand who to fear after the picks",
 		rb_draft_chance = "Win chance",
 		rb_draft_pick = "Who to pick: %s",
 		rb_draft_any = "Who to pick",
-		rb_draft_mine = "%s in this draft",
-		rb_draft_foe = "enemy",
-		rb_draft_mate = "ally",
 		rb_draft_empty = "Nobody else has picked yet",
 		rb_draft_vs = "strong against %s",
 		rb_draft_with = "good with %s",
@@ -441,6 +438,34 @@ local localization = qLocalization.new({
 		rb_draft_risk = "enemies can still answer with %s",
 		rb_draft_ban = "Who to ban",
 		rb_draft_often = "picked in %.0f%% of matches",
+		rb_scale_tip = "Draft, small panel and level up hint.\nThe shop panel fits the shop itself",
+		rb_gear_update = "Update",
+		rb_draft_take = "Pick",
+		rb_draft_fear = "Who to watch out for",
+		rb_draft_team = "For teammates",
+		rb_draft_seat = "chose this role",
+		rb_draft_free = "open role",
+		rb_draft_team_tip = "Click a hero to suggest it to the team",
+		rb_draft_duels = "Who beats whom",
+		rb_draft_duels_unit = "% to win chance",
+		rb_foe_sil = "silence",
+		rb_foe_inv = "goes invisible",
+		rb_foe_jump = "jumps in",
+		rb_foe_ill = "illusions, summons",
+		rb_foe_heal = "heals",
+		rb_foe_ctl = "control",
+		rb_foe_tgt = "targets one hero",
+		rb_draft_lane = "Lane: %s",
+		rb_draft_gold = "%+d gold",
+		rb_draft_easy = "easy lane %+d",
+		rb_draft_hard = "hard lane %+d",
+		rb_foe_esc = "slips away",
+		rb_foe_mag = "magic damage",
+		rb_foe_phys = "strong attacks",
+		rb_foe_eva = "attacks miss it",
+		rb_foe_pas = "strong passives",
+		rb_foe_save = "saves allies",
+		rb_foe_tank = "hard to kill",
 		rb_rule_1 = "Removes silence",
 		rb_rule_2 = "Hits through evasion",
 		rb_rule_3 = "Saves from a sudden jump",
@@ -454,7 +479,7 @@ local localization = qLocalization.new({
 	},
 	ru = {
 		rb_group_main = "Основное",
-		rb_group_look = "Панель",
+		rb_group_look = "Что показывать",
 		rb_enable = "Включить",
 		rb_enable_tip = "Сборка от нейросети, обученной\nна матчах твоего ранга",
 		rb_gear_extra = "Дополнительно",
@@ -483,9 +508,6 @@ local localization = qLocalization.new({
 		rb_role_5 = "Пятерка",
 		rb_foes = "ПРОТИВ ВРАГОВ",
 		rb_control = "МАЛО КОНТРОЛЯ", rb_control_tip = "союзников с надёжным станом: %d",
-		rb_foes_tip = "Ответы на вражеских героев\nи предметы, которые они показали",
-		rb_why = "Причины",
-		rb_why_tip = "Показывает, из-за каких врагов\nнейросеть выбрала предмет",
 		rb_scale = "Размер",
 		rb_odds = "берут %d%%, побед %d%%",
 		rb_odds_few = "берут %d%%, игр мало",
@@ -524,11 +546,11 @@ local localization = qLocalization.new({
 		rb_ransom_ok = "Выкуп %s: золота хватает", rb_ransom_low = "Выкуп %s: не хватает %s", rb_ransom_after = "Выкуп %s: после покупки не хватит %s",
 		rb_hidden = "СКРЫТО ТОБОЙ", rb_hidden_tip = "Нажми на предмет левой, чтобы снова его советовать", rb_hide_on = "Не советовать: %s", rb_show_on = "Снова советовать: %s", rb_hide_all = "всем героям",
 		rb_rc_hint = "ПКМ: купить · Shift: новый квикбай · Ctrl+Shift: добавить",
-		rb_shop = "Панель в магазине",
+		rb_shop = "Сборка в лавке",
 		rb_shop_tip = "Заменяет гайд Доты,\nпока открыт магазин",
 		rb_gpm = "%d / %d золота/мин", rb_gpm_tip = "Ты / норма для героя, роли и ранга", rb_wait_min = "ещё %s, ~%d мин", rb_skill_at = "на %d уровне",
 		rb_buy = "Купить", rb_buy_part = "Купить деталь", rb_buy_quick = "В квикбай", rb_buy_tip = "ЛКМ: купить · Shift: новый квикбай · Ctrl+Shift: добавить",
-		rb_hud = "Панель вне магазина",
+		rb_hud = "Мини-панель вне лавки",
 		rb_hud_tip = "Небольшая панель на экране,\nпока магазин закрыт.\nПеретаскивается мышкой куда угодно",
 		rb_shop_role_none = "Роль пока не определена",
 		rb_shop_soon = "ЧАСТО ПОКУПАЮТ СЕЙЧАС",
@@ -546,6 +568,9 @@ local localization = qLocalization.new({
 		rb_update_latest = "Стоит последняя версия " .. RELEASE,
 		rb_update_failed = "Не вышло, нажми ещё раз",
 		rb_update_name = "Назови файл ranked_builder.lua",
+		rb_update_out = "Вышла версия %s: настройки, шестерёнка у автообновления",
+		rb_update_later = "Вышла версия %s, поставится после матча",
+		rb_update_done = "Обновлено до версии %s",
 		rb_skill = "Подсказка прокачки",
 		rb_skill_tip = "Показывает над способностями,\nчто качать, пока есть\nсвободное очко",
 		rb_level = "Качай",
@@ -560,13 +585,10 @@ local localization = qLocalization.new({
 		rb_draft_rest = "Лучшие из остальных",
 		rb_draft_none = "Из ваших героев на эту роль никого",
 		rb_draft = "Драфт", rb_draft_top = "Топ",
-		rb_draft_tip = "Шанс на победу и кого взять,\nпока идёт выбор героев",
+		rb_draft_tip = "Шанс на победу, кого взять тебе и команде,\nа после пиков кого опасаться",
 		rb_draft_chance = "Шанс на победу",
 		rb_draft_pick = "Кого взять: %s",
 		rb_draft_any = "Кого взять",
-		rb_draft_mine = "%s в этом драфте",
-		rb_draft_foe = "враг",
-		rb_draft_mate = "союзник",
 		rb_draft_empty = "Остальные ещё не выбрали",
 		rb_draft_vs = "силён против %s",
 		rb_draft_with = "хорош с %s",
@@ -575,6 +597,34 @@ local localization = qLocalization.new({
 		rb_draft_risk = "могут ответить: %s",
 		rb_draft_ban = "Кого банить",
 		rb_draft_often = "берут в %.0f%% матчей",
+		rb_scale_tip = "Драфт, мини-панель и подсказка прокачки.\nПанель в лавке сама подстраивается под лавку",
+		rb_gear_update = "Обновление",
+		rb_draft_take = "Пикнуть",
+		rb_draft_fear = "Кого опасаться",
+		rb_draft_team = "Тиммейтам",
+		rb_draft_seat = "выбрал эту роль",
+		rb_draft_free = "свободная роль",
+		rb_draft_team_tip = "Нажми на героя, чтобы предложить команде",
+		rb_draft_duels = "Кто кого",
+		rb_draft_duels_unit = "% к шансу",
+		rb_foe_sil = "сайленс",
+		rb_foe_inv = "инвиз",
+		rb_foe_jump = "врывается",
+		rb_foe_ill = "иллюзии, призывы",
+		rb_foe_heal = "лечится",
+		rb_foe_ctl = "контроль",
+		rb_foe_tgt = "в одну цель",
+		rb_draft_lane = "Линия: %s",
+		rb_draft_gold = "%+d золота",
+		rb_draft_easy = "лёгкая линия %+d",
+		rb_draft_hard = "тяжёлая линия %+d",
+		rb_foe_esc = "легко убегает",
+		rb_foe_mag = "магия",
+		rb_foe_phys = "сильные атаки",
+		rb_foe_eva = "атаки мимо",
+		rb_foe_pas = "пассивки",
+		rb_foe_save = "спасает своих",
+		rb_foe_tank = "живучий",
 		rb_rule_1 = "Снимает безмолвие",
 		rb_rule_2 = "Пробивает уклонение",
 		rb_rule_3 = "Спасает от врыва",
@@ -698,17 +748,6 @@ do
 	ui.debug = g_gear:Switch("rb_debug", false, "\u{f188}")
 	ui.debug:ToolTip("rb_debug_tip")
 
-	ui.key = g_main:Bind("rb_key", Enum.ButtonCode.KEY_NONE, "\u{f11c}")
-	ui.key:ToolTip("rb_key_tip")
-	ui.key:Properties(L("rb_bind_name"))
-
-	ui.server = g_main:Switch("rb_server", true, "\u{f233}")
-	ui.server:ToolTip("rb_server_tip")
-	ui.update = g_main:Switch("rb_update", true, "\u{f021}")
-	ui.update:ToolTip("rb_update_tip")
-	ui.update_now = g_main:Button("rb_update_now", function() end)
-	ui.update_now:ToolTip("rb_update_now_tip")
-
 	ui.rank = g_main:Combo("rb_rank", { "rb_rank_auto", "rb_rank_1", "rb_rank_2", "rb_rank_3", "rb_rank_4", "rb_rank_5", "rb_rank_6", "rb_rank_7" }, 0)
 	ui.rank:Icon("\u{f091}")
 	ui.rank:ToolTip("rb_rank_tip")
@@ -726,6 +765,17 @@ do
 		ui.pool:ToolTip("rb_pool_tip")
 	end
 
+	ui.server = g_main:Switch("rb_server", true, "\u{f233}")
+	ui.server:ToolTip("rb_server_tip")
+	ui.update = g_main:Switch("rb_update", true, "\u{f021}")
+	ui.update:ToolTip("rb_update_tip")
+	ui.update_now = ui.update:Gear("rb_gear_update"):Button("rb_update_now", function() end)
+	ui.update_now:ToolTip("rb_update_now_tip")
+
+	ui.key = g_main:Bind("rb_key", Enum.ButtonCode.KEY_NONE, "\u{f11c}")
+	ui.key:ToolTip("rb_key_tip")
+	ui.key:Properties(L("rb_bind_name"))
+
 	ui.shop = g_look:Switch("rb_shop", true, "\u{f07a}")
 	ui.shop:ToolTip("rb_shop_tip")
 	ui.hud = g_look:Switch("rb_hud", true, "\u{f108}")
@@ -734,12 +784,9 @@ do
 	ui.draft:ToolTip("rb_draft_tip")
 	ui.skill = g_look:Switch("rb_skill", true, "\u{f062}")
 	ui.skill:ToolTip("rb_skill_tip")
-	ui.foes = g_look:Switch("rb_foes", true, "\u{f05b}")
-	ui.foes:ToolTip("rb_foes_tip")
-	ui.why = g_look:Switch("rb_why", true, "\u{f05a}")
-	ui.why:ToolTip("rb_why_tip")
 	ui.scale = g_look:Slider("rb_scale", 80, 160, 100, "%d%%")
 	ui.scale:Icon("\u{f065}")
+	ui.scale:ToolTip("rb_scale_tip")
 end
 
 local function refresh_disabled()
@@ -1200,8 +1247,9 @@ local function choose_start(scores, owned, cash, old)
 	return buy, kit
 end
 
-local function choose_counters(input, late, owned)
+local function choose_counters(input, late, owned, times)
 	local place, found, order = {}, {}, {}
+	local known = state.roles.T[input.players[1].hero]
 	for i, id in ipairs(sorted(late)) do place[id] = i end
 	for _, rule in ipairs(state.items.rules) do
 		local who, score, closed = {}, 0, false
@@ -1220,7 +1268,8 @@ local function choose_counters(input, late, owned)
 		local pick, best = nil, nil
 		for _, key in ipairs(#who > 0 and rule.options or {}) do
 			local rate = K.SKIP[key] and 0 or place[state.items.id[key]]
-			if rate and rate <= K.COUNTER_FLOOR and (not best or rate < best) then pick, best = key, rate end
+			local taken = not known or times[key] and times[key].share > 0
+			if rate and taken and rate <= K.COUNTER_FLOOR and (not best or rate < best) then pick, best = key, rate end
 		end
 		if pick and not found[pick] then
 			found[pick] = true
@@ -1550,6 +1599,11 @@ do
 	end
 end
 
+function net.rare(times, input, key)
+	local t = times[key]
+	return state.roles.T[input.players[1].hero] and (not t or t.share < K.RARE) and not net.begun(key, input.owned)
+end
+
 function net.replan(model, input, major, view, rows_of, times)
 	local function at(key) return times[key] and times[key].at or math.huge end
 	local function begun(key) return net.begun(key, input.owned) end
@@ -1559,7 +1613,7 @@ function net.replan(model, input, major, view, rows_of, times)
 	local items, options, weights = state.items, {}, {}
 	for _, plan in ipairs(plans) do
 		local id = plan.items[1]
-		if id and major[id] and not has(input.owned, items.key[id]) and not (input.hidden or {})[items.key[id]] then
+		if id and major[id] and not net.rare(times, input, items.key[id]) and not has(input.owned, items.key[id]) and not (input.hidden or {})[items.key[id]] then
 			weights[id] = major[id]
 			local entry = { plan = plan, risk = 0, id = id }
 			options[#options + 1] = entry
@@ -1616,7 +1670,7 @@ function net.replan(model, input, major, view, rows_of, times)
 		end
 		for _, id in ipairs(e.id == previous and kept or e.plan.items) do
 			local key = items.key[id]
-			if key and not has(input.owned, key) then keys[#keys + 1] = key end
+			if key and not has(input.owned, key) and not net.rare(times, input, key) then keys[#keys + 1] = key end
 		end
 		local planned, lead = #keys, keys[1]
 		for _, row in ipairs(base) do
@@ -1843,9 +1897,10 @@ function net.settle(model, input, view, rows_of, times, late, chosen, base)
 	end
 
 	local function strip(keys)
-		local out, gone = {}, nil
+		local out, gone, seen = {}, nil, {}
 		for _, key in ipairs(keys) do
-			if not has(owned, key) then
+			if not has(owned, key) and not seen[key] then
+				seen[key] = true
 				if spare(key) then gone = not hidden[key] and key or gone else out[#out + 1] = key end
 			end
 		end
@@ -1997,10 +2052,11 @@ local function think(model, input)
 	end
 	local plain = { major, late }
 	major, late = lean("F", input, first.belief, major), lean("F", input, first.belief, late)
+	local times = timing(input.players[1].hero, input.role.id)
 	local view = {
 		rank = model.rank, role = input.role, next = {}, set = {}, also = {},
 		first = choose_start(lean("S", input, first.belief, first.start)),
-		counters = choose_counters(input, late, owned),
+		counters = choose_counters(input, late, owned, times),
 	}
 	local taste = input.players[1].hero .. "." .. input.role.id
 	if soon == 1 then
@@ -2016,7 +2072,6 @@ local function think(model, input)
 		end
 	end
 	view.first = state.kit or view.first
-	local times = timing(input.players[1].hero, input.role.id)
 	view.early = early_items(times, owned)
 	if state.taste ~= taste then state.taste, state.variant, state.pins = taste, 1, {} end
 	local function rows_of(set, route)
@@ -2044,6 +2099,9 @@ local function think(model, input)
 			if taste_late[id] then taste_late[id] = taste_late[id] + K.STAY end
 		end
 	end
+	for id in pairs(taste_late) do
+		if net.rare(times, input, items.key[id]) then taste_late[id] = -math.huge end
+	end
 	view.builds = {}
 	for n = 1, K.VARIANTS do
 		local scores = taste_late
@@ -2058,12 +2116,6 @@ local function think(model, input)
 		if not seen[mark] or state.pins[n] then
 			seen[mark] = true
 			view.builds[#view.builds + 1] = rows_of(set)
-		end
-		if n == 1 and state.roles.T[input.players[1].hero] then
-			for id in pairs(taste_late) do
-				local t = times[items.key[id]]
-				if not t or t.share < K.RARE then taste_late[id] = -math.huge end
-			end
 		end
 		for _, key in ipairs(set) do
 			if not (times[key] and times[key].share >= K.SOLID) then taste_late[items.id[key]] = taste_late[items.id[key]] - K.VARY end
@@ -2376,7 +2428,7 @@ function remote.ask(input, rank, job)
 end
 
 local update = {
-	FIRST = 10, EVERY = 1800, WAIT = 40, SCRIPT = "ranked_builder.lua",
+	FIRST = 10, EVERY = 3600, SHOW = 8, WAIT = 40, SCRIPT = "ranked_builder.lua",
 	bases = { "https://raw.githubusercontent.com/CroSSer23/ranked-builder/main/" }, source = 1,
 }
 update.at = os.clock() + update.FIRST
@@ -2417,6 +2469,14 @@ function update.fail(why)
 	if update.source == 1 then update.finish("rb_update_failed") end
 end
 
+function update.tell(text, release)
+	Notification({ duration = update.SHOW, timer = update.SHOW, primary_text = "Ranked Builder", secondary_text = string.format(L(text), release) })
+end
+
+function update.allowed()
+	return update.manual or ui.update:Get() and not Engine.IsInGame()
+end
+
 function update.check()
 	update.at = os.clock() + update.EVERY
 	local mine = read_file(update.SCRIPT, 64, update.folder(update.SCRIPT)) or ""
@@ -2430,6 +2490,10 @@ function update.check()
 			if version >= VERSION and (tonumber(since) > VERSION or not read_file(name, 1, update.folder(name))) then queue[#queue + 1] = { name = name, sum = sum } end
 		end
 		if #queue == 0 then return update.finish("rb_update_latest") end
+		if not update.allowed() then
+			update.held, update.source = true, 1
+			return update.tell(ui.update:Get() and "rb_update_later" or "rb_update_out", body:match("\nrelease\t([%d.]+)\n") or version)
+		end
 		update.version, update.queue = version, queue
 		update.load(1)
 	end)
@@ -2472,15 +2536,19 @@ function update.apply()
 end
 
 function update.tick()
-	if not update.manual and (not ui.update:Get() or Engine.IsInGame()) then return end
+	if update.held and update.allowed() then update.held, update.at = nil, 0 end
 	if update.ready then
-		update.apply()
+		if update.allowed() then update.apply() end
 	elseif update.ticket then
 		if os.clock() > update.till then update.fail("no answer") end
 	elseif os.clock() >= update.at then
 		update.check()
 	end
 end
+
+if db.ranked_builder_release == nil then db.ranked_builder_release = {} end
+if (db.ranked_builder_release.build or VERSION) ~= VERSION then update.tell("rb_update_done", RELEASE) end
+db.ranked_builder_release.build = VERSION
 
 ui.update_now:SetCallback(function()
 	update.manual, update.at = true, 0
@@ -2705,7 +2773,7 @@ local function snapshot(rank)
 		priority = live and role or farm,
 		role = { id = role, forced = forced },
 		prefix = table.move(obs.prefix, 1, #obs.prefix, 1, {}),
-		explain = ui.why:Get() and Engine.IsShopOpen(),
+		explain = Engine.IsShopOpen(),
 		hurt = table.concat(hurt, " "),
 		sign = table.concat(sign, " ") .. "|" .. role .. tostring(forced) .. "|" .. minute,
 	}
@@ -2789,6 +2857,14 @@ local function step()
 	if not net.resume(job) then state.job = job end
 end
 
+local function load_data()
+	local body = not state.items and read_file("catalog.txt")
+	if not body then return end
+	state.items = load_items(body)
+	state.roles = load_roles(read_file("roles.txt") or "")
+	state.answers = load_answers(read_file("answers.txt") or "")
+end
+
 local function tick()
 	if not Engine.IsInGame() then
 		if state.view or state.job or state.wait then reset() end
@@ -2811,15 +2887,12 @@ local function tick()
 	if state.job or state.wait or now < state.next then return end
 	state.next = now + K.STEP
 	if not state.items then
-		local body = read_file("catalog.txt")
-		if not body then
+		load_data()
+		if not state.items then
 			state.problem = "rb_missing"
 			note("catalog", "no catalog.txt")
 			return
 		end
-		state.items = load_items(body)
-		state.roles = load_roles(read_file("roles.txt") or "")
-		state.answers = load_answers(read_file("answers.txt") or "")
 	end
 	local rank = current_rank()
 	local input = snapshot(rank)
@@ -3028,8 +3101,29 @@ local shop, hud = {}, { h = 0, buttons = {} }
 local draft = {
 	ANY = { 1, 2, 3, 4, 5 }, BITS = { 1, 4, 2, 8, 16 },
 	SHARE = 0.2, OWN_SHARE = 0.05, SEEN = 0.04, RISK = -0.2,
-	SHOW = 5, BANS = 3, RANK = 4,
-	banned = {}, rows = {}, stack = {}, marked = {}, scan_at = 0, mark_at = 0,
+	SHOW = 4, BANS = 3, RANK = 4, SELECT = 8, FLAG_GAP = 1.5,
+	ANSWERS = {
+		{ "sil", "manta", "cyclone", "black_king_bar", "lotus_orb" },
+		{ "inv" },
+		{ "jump", "force_staff", "sphere", "black_king_bar", "cyclone" },
+		{ "ill", "mjollnir", "bfury", "radiance", "shivas_guard", "crimson_guard" },
+		{ "heal", "spirit_vessel", "skadi", "shivas_guard" },
+		{ "ctl", "black_king_bar", "sphere", "lotus_orb", "aeon_disk" },
+		{ "esc", "orchid", "bloodthorn", "sheepstick", "abyssal_blade", "rod_of_atos", "gungir" },
+		{ "mag", "black_king_bar", "pipe", "glimmer_cape", "mage_slayer", "heart" },
+		{ "phys", "assault", "ghost", "heavens_halberd", "butterfly", "crimson_guard", "shivas_guard", "heart", "force_staff" },
+		{ "eva", "monkey_king_bar", "bloodthorn" },
+		{ "pas", "silver_edge" },
+		{ "save", "nullifier" },
+		{ "tank", "desolator", "skadi" },
+		{ "tgt", "manta", "sphere", "lotus_orb", "aeon_disk", "black_king_bar" },
+	},
+	ANY = {
+		sphere = true, lotus_orb = true, aeon_disk = true, force_staff = true, glimmer_cape = true, pipe = true,
+		spirit_vessel = true, nullifier = true, silver_edge = "lesser_crit",
+	},
+	LANE = 300, usual = {}, banned = {}, rows = {}, stack = {}, marked = {}, scan_at = 0, mark_at = 0,
+	buttons = {}, traits = {}, flags = {}, flag_at = 0,
 }
 
 do
@@ -3056,9 +3150,9 @@ do
 		PACE_FROM = 120,
 		PACE_NEAR = 0.05,
 		GUIDE_PLUS_W = 540,
-		SHOP_GROW = 1.45,
+		SHOP_GROW = 1.33,
 		NEUTRAL_SOON = 30,
-		SHOP_MIN = 1.25,
+		SHOP_MIN = 1.15,
 		SHOP_FIND = 2.0,
 		SHOP_GEOM = 0.25,
 		SHOP_SETTLE = 1.5,
@@ -3255,16 +3349,16 @@ do
 		return tween(key, hovered(x, y, w, h) and 1 or 0, 16)
 	end
 
-	local function rect(x, y, w, h, color, r)
-		Render.FilledRect(P(x, y), P(x + w, y + h), A(color), (r or 0) * G.s, r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None)
+	local function rect(x, y, w, h, color, r, corners)
+		Render.FilledRect(P(x, y), P(x + w, y + h), A(color), (r or 0) * G.s, corners or r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None)
 	end
 
-	local function frame_line(x, y, w, h, color, r, t)
-		Render.Rect(P(x, y), P(x + w, y + h), A(color), (r or 0) * G.s, r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None, t or 1)
+	local function frame_line(x, y, w, h, color, r, t, corners)
+		Render.Rect(P(x, y), P(x + w, y + h), A(color), (r or 0) * G.s, corners or r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None, t or 1)
 	end
 
-	local function grad(x, y, w, h, tl, tr, bl, br, r)
-		Render.Gradient(P(x, y), P(x + w, y + h), A(tl), A(tr), A(bl), A(br), (r or 0) * G.s, r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None)
+	local function grad(x, y, w, h, tl, tr, bl, br, r, corners)
+		Render.Gradient(P(x, y), P(x + w, y + h), A(tl), A(tr), A(bl), A(br), (r or 0) * G.s, corners or r and Enum.DrawFlags.RoundCornersAll or Enum.DrawFlags.None)
 	end
 
 	local function shadow(x, y, w, h, r, size)
@@ -3850,14 +3944,14 @@ do
 			return nil
 		end
 		local pick = state.variant or 1
-		local foes = ui.foes:Get() and state.input and net.unseen(state.input)
+		local foes = state.input and net.unseen(state.input)
 		local alarm = foes and table.concat(shop.rows(foes, function(e) return e.hero end), ".") or ""
-		if s.source == v and s.alarm == alarm and s.lang == L("rb_wait") and s.pick == pick and s.foes == ui.foes:Get() then
+		if s.source == v and s.alarm == alarm and s.lang == L("rb_wait") and s.pick == pick then
 			if state.rank and state.hero then s.view.guide = shop.guide(state.rank, state.hero, v.role.id) end
 			return s.view
 		end
 		local last = s.view
-		s.foes, s.alarm = ui.foes:Get(), alarm
+		s.alarm = alarm
 		s.source, s.lang, s.view, s.pick = v, L("rb_wait"), nil, pick
 		local view = { role = v.role, guide = state.rank and state.hero and shop.guide(state.rank, state.hero, v.role.id) }
 		local function faces(who)
@@ -3901,7 +3995,7 @@ do
 		local shown = {}
 		for _, e in ipairs(view.core) do shown[e.name] = true end
 		view.also, view.counters = {}, {}
-		for _, row in ipairs(s.foes and v.counters or STYLE.NONE) do
+		for _, row in ipairs(v.counters) do
 			local why = L(row.text)
 			local tip = row.reason or #row.who > 0 and (why .. " · " .. names(row.who, 3)) or why
 			view.counters[#view.counters + 1] = { name = row.key, vs = true, foes = faces(row.who), tip = tip }
@@ -4649,9 +4743,10 @@ end
 		G.ox, G.oy, G.s, G.alpha = px - (1 - t) * 14 * scale, g.y, scale, t
 		s.rect = { x = px, y = g.y, w = pw, h = g.h }
 		local bw, bh = STYLE.SHOP_BASE_W, g.h / scale
-		rect(0, 0, bw, bh, C.SHOP_BG, 10)
-		grad(0, 0, bw, 160, C.SHOP_TOP, C.SHOP_TOP, C.BG_BOTTOM, C.BG_BOTTOM, 10)
-		frame_line(0, 0, bw, bh, C.EDGE, 10)
+		local outer = g.left and Enum.DrawFlags.RoundCornersRight or Enum.DrawFlags.RoundCornersLeft
+		rect(0, 0, bw, bh, C.SHOP_BG, 10, outer)
+		grad(0, 0, bw, 160, C.SHOP_TOP, C.SHOP_TOP, C.BG_BOTTOM, C.BG_BOTTOM, 10, outer)
+		frame_line(0, 0, bw, bh, C.EDGE, 10, 1, outer)
 		rect(12, 0, bw - 24, 1.5, C.ACCENT)
 		Render.PushClip(P(0, 0), P(bw, bh), true)
 		shop.body(bw, bh)
@@ -4960,25 +5055,50 @@ end
 		view.ours, view.theirs, view.me, view.rank, view.best = ours, theirs, me, rank, {}
 		view.chance = next(taken) and chance(score) or nil
 		view.bans = not next(taken) and #bans == 0 and draft.bans(rank, own, book) or {}
+		view.duels, view.help = draft.duels(ours, theirs, book), {}
+		local function rate(id, places)
+			local foes, mates, total = draft.effects(id, ours, theirs, book)
+			local x = (base[id] or 0) + draft.spot(id, places, book) + total
+			local lane = #places == 1 and draft.lane(id, places[1], ours, theirs)
+			return { id = id, lane = lane, mine = own[id], x = x, gain = chance(score + x) - chance(score), foes = foes, mates = mates }
+		end
+		local function best_first(a, b)
+			if a.x == b.x then return a.id < b.id end
+			return a.x > b.x
+		end
+		local function helped()
+			if not next(taken) then return view end
+			for _, b in ipairs(view.best) do taken[b.id] = true end
+			for _, seat in ipairs(draft.seats(ours, me, view.positions)) do
+				local list = {}
+				for _, id in ipairs(book.heroes) do
+					if not taken[id] and draft.fits(id, seat.pos, book) then list[#list + 1] = rate(id, { seat.pos }) end
+				end
+				table.sort(list, best_first)
+				seat.best = table.move(list, 1, math.min(3, #list), 1, {})
+				for _, b in ipairs(seat.best) do
+					b.why, taken[b.id] = draft.why(b), true
+				end
+				if #list > 0 then view.help[#view.help + 1] = seat end
+			end
+			return view
+		end
 		if me.id > 0 then
 			view.foes, view.mates = draft.effects(me.id, ours, theirs, book)
-			return view
+			view.lane = #view.positions == 1 and draft.lane(me.id, view.positions[1], ours, theirs) or nil
+			for _, e in ipairs(view.foes) do
+				e.items, e.about = draft.items(e.id, me.id, view.positions[1], rank), draft.about(e.id)
+			end
+			return helped()
 		end
 		for _, id in ipairs(book.heroes) do
 			local share, fits = book.share[id], false
 			for _, pos in ipairs(view.positions) do
 				fits = fits or share and (share.main == pos or (share[pos] or 0) >= (own[id] and draft.OWN_SHARE or draft.SHARE))
 			end
-			if fits and not taken[id] then
-				local foes, mates, total = draft.effects(id, ours, theirs, book)
-				local x = (base[id] or 0) + draft.spot(id, view.positions, book) + total
-				view.best[#view.best + 1] = { id = id, mine = own[id], x = x, gain = chance(score + x) - chance(score), foes = foes, mates = mates }
-			end
+			if fits and not taken[id] then view.best[#view.best + 1] = rate(id, view.positions) end
 		end
-		table.sort(view.best, function(a, b)
-			if a.x == b.x then return a.id < b.id end
-			return a.x > b.x
-		end)
+		table.sort(view.best, best_first)
 		local mine, rest = {}, {}
 		for _, b in ipairs(view.best) do
 			if b.mine and #mine < 3 then
@@ -4988,14 +5108,14 @@ end
 			end
 		end
 		view.mine, view.empty = #mine, next(own) ~= nil and #mine == 0
-		for i = 1, math.min(#rest, #mine > 0 and 3 or draft.SHOW) do mine[#mine + 1] = rest[i] end
+		for i = 1, math.min(#rest, #mine > 0 and 2 or draft.SHOW) do mine[#mine + 1] = rest[i] end
 		view.best = mine
 		for _, b in ipairs(view.best) do
 			b.why = draft.why(b)
 			b.risk = #theirs > 0 and draft.risk(b.id, open, taken, book)
 			if b.risk then b.why[#b.why + 1] = string.format(L("rb_draft_risk"), hero_title(b.risk)) end
 		end
-		return view
+		return helped()
 	end
 
 	function draft.why(b)
@@ -5004,6 +5124,9 @@ end
 		if mate and mate.value >= draft.SEEN then parts[#parts + 1] = string.format(L("rb_draft_with"), hero_title(mate.id)) end
 		if weak and weak.value <= -draft.SEEN then parts[#parts + 1] = string.format(L("rb_draft_weak"), hero_title(weak.id)) end
 		if #parts == 0 then parts[1] = L("rb_draft_meta") end
+		if b.lane and math.abs(b.lane.gold) >= draft.LANE then
+			table.insert(parts, 1, string.format(L(b.lane.gold > 0 and "rb_draft_easy" or "rb_draft_hard"), b.lane.gold))
+		end
 		return parts
 	end
 
@@ -5014,6 +5137,7 @@ end
 			if next(draft.banned) then draft.banned = {} end
 			return
 		end
+		load_data()
 		local book, player = draft.load(), Players.GetLocal()
 		local team = player and Entity.GetTeamNum(player)
 		if not book or team ~= 2 and team ~= 3 then
@@ -5123,6 +5247,229 @@ end
 		end
 	end
 
+		for tag, names in pairs({
+		sil = "bloodseeker silencer death_prophet skywrath_mage doom_bringer drow_ranger disruptor earth_spirit grimstroke riki night_stalker puck",
+		inv = "bounty_hunter riki weaver clinkz mirana nyx_assassin templar_assassin invoker treant hoodwink sand_king",
+		heal = "largo abaddon alchemist bloodseeker broodmother chen dawnbreaker dazzle death_prophet dragon_knight enchantress huskar juggernaut life_stealer legion_commander lycan marci monkey_king morphling necrolyte omniknight oracle phoenix pudge slark skeleton_king undying ursa warlock witch_doctor wisp muerta razor tidehunter treant troll_warlord winter_wyvern",
+		ill = "beastmaster broodmother chaos_knight chen dark_seer enigma furion lycan meepo naga_siren phantom_lancer terrorblade spectre arc_warden visage lone_druid venomancer invoker enchantress",
+		esc = "antimage batrider ember_spirit faceless_void furion hoodwink mirana morphling pangolier phantom_assassin puck queenofpain slark storm_spirit void_spirit weaver windrunner monkey_king kez earth_spirit broodmother",
+		ctl = "alchemist bane batrider beastmaster bex chaos_knight crystal_maiden dark_willow dark_seer disruptor doom_bringer dragon_knight earth_spirit earthshaker elder_titan enigma faceless_void grimstroke jakiro kunkka legion_commander lich lion magnataur marci mars nyx_assassin ogre_magi primal_beast pudge rattletrap ringmaster rubick sand_king shadow_demon shadow_shaman slardar snapfire spirit_breaker sven techies tidehunter tiny treant tusk abyssal_underlord vengefulspirit void_spirit warlock winter_wyvern witch_doctor skeleton_king axe centaur ancient_apparition naga_siren keeper_of_the_light brewmaster pangolier muerta batrider",
+		mag = "ancient_apparition crystal_maiden earthshaker ember_spirit gyrocopter invoker jakiro keeper_of_the_light leshrac lich lina lion luna necrolyte nyx_assassin obsidian_destroyer ogre_magi phoenix puck pugna queenofpain sand_king shadow_demon skywrath_mage snapfire storm_spirit techies tinker venomancer viper void_spirit zuus shredder nevermore oracle arc_warden grimstroke rubick",
+		phys = "antimage meepo phantom_lancer spectre clinkz drow_ranger gyrocopter juggernaut kez kunkka luna medusa monkey_king muerta nevermore phantom_assassin slardar slark sniper sven templar_assassin terrorblade tiny troll_warlord ursa windrunner legion_commander life_stealer weaver lone_druid visage",
+		save = "abaddon dazzle largo omniknight oracle shadow_demon wisp winter_wyvern pugna",
+		eva = "brewmaster phantom_assassin arc_warden windrunner",
+		pas = "bristleback huskar spectre phantom_assassin viper antimage dragon_knight tidehunter centaur mars razor",
+		tank = "axe bristleback centaur primal_beast shredder tidehunter abyssal_underlord pudge undying mars medusa largo",
+		tgt = "axe bane batrider beastmaster bloodseeker bounty_hunter chaos_knight dark_willow doom_bringer enigma grimstroke huskar juggernaut legion_commander lich life_stealer lina lion naga_siren necrolyte night_stalker ogre_magi primal_beast pudge pugna rubick shadow_demon shadow_shaman skeleton_king skywrath_mage sniper spirit_breaker sven terrorblade tiny tusk vengefulspirit viper windrunner winter_wyvern",
+		jump = "axe magnataur slardar tiny centaur spirit_breaker tusk night_stalker storm_spirit",
+	}) do
+		for name in names:gmatch("%S+") do
+			draft.traits[name] = draft.traits[name] or {}
+			draft.traits[name][tag] = true
+		end
+	end
+
+	function draft.common(pos)
+		if not draft.usual[pos] then
+			local sum, count = {}, 0
+			for id, line in pairs(state.roles.T) do
+				if id // 1000 == pos then
+					count = count + 1
+					for item, share in line:gmatch("(%d+):%d+/(%d+)") do
+						local key = state.items.key[tonumber(item)]
+						sum[key] = (sum[key] or 0) + tonumber(share)
+					end
+				end
+			end
+			for key, total in pairs(sum) do sum[key] = total / count end
+			draft.usual[pos] = sum
+		end
+		return draft.usual[pos]
+	end
+
+	function draft.items(foe, me, pos, rank)
+		local items, found, out = state.items, {}, {}
+		if not items then return out end
+		local times, usual = timing(me, pos), draft.common(pos)
+		local function share(key)
+			local row, need = times[key], draft.ANY[key]
+			if row and row.share > 0 then return row.share end
+			if need and (usual[key] or 0) >= 1 and (need == true or times[need] and times[need].share > 0) then return 0.5 end
+			return 0
+		end
+		local function add(key)
+			if not found[key] and #out < 3 and share(key) > 0 then
+				found[key] = true
+				out[#out + 1] = key
+			end
+		end
+		local traits = draft.traits[(Engine.GetHeroNameByID(foe) or ""):sub(15)] or STYLE.NONE
+		if traits.inv then out[1] = "dust" end
+		local book = state.answers[rank]
+		for _, id in ipairs(sorted(book and book.H[foe] or STYLE.NONE)) do
+			if not K.SKIP[items.key[id]] and not K.WALK[items.key[id]] and items.key[id] ~= "berserkers_sabatons" then add(items.key[id]) end
+		end
+		for _ = 1, 3 do
+			for _, rule in ipairs(draft.ANSWERS) do
+				local best, top = nil, 0
+				for n = 2, traits[rule[1]] and #rule or 0 do
+					local x = share(rule[n])
+					if x > top and not found[rule[n]] then best, top = rule[n], x end
+				end
+				if best then add(best) end
+			end
+		end
+		return out
+	end
+
+	function draft.lanes()
+		if not draft.gold then
+			draft.gold = {}
+			for name, hero, text in (read_file("lanes.txt") or ""):gmatch("[HV]\t(%d+)\t(%d+)\t([^\n]+)") do
+				local row = {}
+				for id, value in text:gmatch("(%d+):(%-?%d+)") do row[tonumber(id)] = tonumber(value) end
+				draft.gold[name] = draft.gold[name] or {}
+				draft.gold[name][tonumber(hero)] = row
+			end
+		end
+		return draft.gold
+	end
+
+	function draft.lane(id, pos, ours, theirs)
+		local mine, foes, book = { [pos] = id }, {}, draft.lanes()
+		if not next(book) then return nil end
+		for _, e in ipairs(ours) do
+			if e.id > 0 and e.id ~= id and e.guess and not mine[e.guess] then mine[e.guess] = e.id end
+		end
+		for _, e in ipairs(theirs) do
+			if e.id > 0 and e.guess then foes[e.guess] = e.id end
+		end
+		local function at(name, hero, other)
+			local row = hero and other and (book[name] or STYLE.NONE)[hero]
+			return row and row[other] or 0
+		end
+		local lane, x = pos == 2 and { foes[2] } or {}, 0
+		if pos == 2 then
+			x = at("2", 0, id) - at("2", 0, foes[2]) + at("22", id, foes[2])
+		else
+			local home = pos == 1 or pos == 5
+			local safe, off = home and mine or foes, home and foes or mine
+			for _, p in ipairs({ 1, 5 }) do
+				x = x + at(tostring(p), 0, safe[p])
+				for _, q in ipairs({ 3, 4 }) do x = x + at(p .. q, safe[p], off[q]) end
+			end
+			for _, q in ipairs({ 3, 4 }) do x = x - at(tostring(q), 0, off[q]) end
+			x = x + at("15", safe[1], safe[5]) + at("34", off[3], off[4])
+			if not home then x = -x end
+			for _, p in ipairs(home and { 3, 4 } or { 1, 5 }) do lane[#lane + 1] = foes[p] end
+		end
+		if #lane == 0 then return nil end
+		return { foes = lane, gold = math.floor(x / 50 + 0.5) * 50 }
+	end
+
+	function draft.lane_line(lane, y, w)
+		local names = map(lane.foes, function(id) return hero_title(id) end)
+		local color = lane.gold >= draft.LANE and C.WIN or lane.gold <= -draft.LANE and C.LOSE or C.TEXT
+		local value = string.format(L("rb_draft_gold"), lane.gold)
+		text(fonts.w600, 13, value, w - 16, y, color, "right")
+		text(fonts.w500, 13, fit(fonts.w500, 13, string.format(L("rb_draft_lane"), table.concat(names, ", ")), w - 44 - measure(fonts.w600, 13, value)), 16, y, C.MUTED)
+		return y + 26
+	end
+
+	function draft.about(foe)
+		local traits, out = draft.traits[(Engine.GetHeroNameByID(foe) or ""):sub(15)] or STYLE.NONE, {}
+		for _, rule in ipairs(draft.ANSWERS) do
+			if traits[rule[1]] and #out < 2 then out[#out + 1] = L("rb_foe_" .. rule[1]) end
+		end
+		return table.concat(out, " · ")
+	end
+
+	function draft.seats(ours, me, places)
+		local used, seats = {}, {}
+		if #places == 1 then used[places[1]] = true end
+		for _, e in ipairs(ours) do
+			if e.id > 0 and e.guess then used[e.guess] = true end
+		end
+		for pass = 1, 3 do
+			for _, e in ipairs(ours) do
+				for pos, bit in ipairs(draft.BITS) do
+					local fits = pass == 1 and e.pos == pos or pass == 2 and e.flags & bit ~= 0 or pass == 3
+					if e ~= me and e.id == 0 and not seats[e] and not used[pos] and fits then
+						seats[e], used[pos] = pos, true
+						seats[#seats + 1] = { pos = pos, known = pass == 1 }
+					end
+				end
+			end
+		end
+		table.sort(seats, function(a, b) return a.pos < b.pos end)
+		return seats
+	end
+
+	function draft.duels(ours, theirs, book)
+		local rows = {}
+		for _, e in ipairs(ours) do
+			if e.id > 0 then
+				local row = { id = e.id, cells = {}, total = 0 }
+				for i, foe in ipairs(theirs) do
+					local x = foe.id > 0 and ((book.versus[e.id] or STYLE.NONE)[foe.id] or 0) * 25
+					row.cells[i] = x
+					row.total = row.total + (x or 0)
+				end
+				rows[#rows + 1] = row
+			end
+		end
+		table.sort(rows, function(a, b)
+			if a.total == b.total then return a.id < b.id end
+			return a.total > b.total
+		end)
+		return rows
+	end
+
+	function draft.flagged(id)
+		return draft.flags[1] == id or draft.flags[2] == id
+	end
+
+	function draft.act(b)
+		local unit = b.value and Engine.GetHeroNameByID(b.value)
+		if b.kind == "size" then
+			draft.big = not draft.big
+			db.ranked_builder_panels.draft_big = draft.big
+		elseif b.kind == "hero" then
+			if draft.sel and draft.sel.id == b.value then
+				draft.sel = nil
+				return
+			end
+			draft.sel = { id = b.value, till = view_state.clock + draft.SELECT }
+			log("draft show " .. unit)
+			Engine.ExecuteCommand("possible_hero " .. unit)
+		elseif b.kind == "pick" then
+			draft.sel = nil
+			log("draft pick " .. unit)
+			Engine.ExecuteCommand("dota_select_hero " .. unit)
+		elseif b.kind == "suggest" and not draft.flagged(b.value) and view_state.clock >= draft.flag_at then
+			draft.flag_at = view_state.clock + draft.FLAG_GAP
+			draft.flags = { b.value, draft.flags[1] }
+			log("draft suggest " .. unit)
+			Engine.ExecuteCommand("suggest_hero_pick " .. unit:sub(15) .. " 0")
+		end
+	end
+
+	function draft.event(key, event)
+		if key == Enum.ButtonCode.KEY_MOUSE1 and event ~= Enum.EKeyEvent.EKeyEvent_KEY_UP then
+			for i = #draft.buttons, 1, -1 do
+				local b = draft.buttons[i]
+				if cursor_in(b.x1, b.y1, b.x2, b.y2) then
+					if view_state.clock >= view_state.next_click then
+						view_state.next_click = view_state.clock + STYLE.CLICK_GAP
+						draft.act(b)
+					end
+					return false
+				end
+			end
+		end
+		return drag_panel(draft, "draft", key, event)
+	end
+
 	function draft.team(list, y, w, color, me)
 		local sw = (w - 32 - 4 * 5) / 5
 		local sh = math.floor(sw * 0.5625 + 0.5)
@@ -5136,51 +5483,69 @@ end
 		return y + sh + 5
 	end
 
-	function draft.row(id, title, why, value, y, w, leader)
+	function draft.row(b, y, w, leader, pickable)
 		local pw = (leader and 40 or 32) * 1.78
 		local lines, room = {}, w - 62 - pw
-		for _, part in ipairs(why) do
+		local on = pickable and draft.sel and draft.sel.id == b.id
+		local label = L("rb_draft_take")
+		local bw = measure(fonts.w700, 13, label) + 24
+		if on then room = room - bw end
+		for _, part in ipairs(b.why) do
 			local joined = #lines > 0 and lines[#lines] .. " · " .. part
 			if joined and measure(fonts.w500, 13, joined) <= room then
 				lines[#lines] = joined
-			else
+			elseif #lines < (draft.big and 4 or 2) then
 				lines[#lines + 1] = fit(fonts.w500, 13, part, room)
 			end
 		end
-		local ch = (leader and 70 or 56) + (#lines - 1) * 16
-		local c = draft.rows[id]
+		local ch = (leader and 62 or 50) + (#lines - 1) * 16
+		local c = draft.rows[b.id]
 		if not c then
-			c = { y = y + 30, a = 0, g = value }
-			draft.rows[id] = c
+			c = { y = y + 30, a = 0, g = b.gain }
+			draft.rows[b.id] = c
 		end
 		local k = 1 - math.exp(-12 * view_state.dt)
-		c.live, c.y, c.a, c.g = true, c.y + (y - c.y) * k, c.a + (1 - c.a) * k, c.g + (value - c.g) * k
+		c.live, c.y, c.a, c.g = true, c.y + (y - c.y) * k, c.a + (1 - c.a) * k, c.g + (b.gain - c.g) * k
 		if math.abs(y - c.y) < 0.3 then c.y = y end
 		if c.a > 0.995 then c.a = 1 end
-		if math.abs(value - c.g) < 0.01 then c.g = value end
+		if math.abs(b.gain - c.g) < 0.01 then c.g = b.gain end
 		local saved, cx, cy, cw = G.alpha, 16, c.y, w - 32
 		G.alpha = saved * c.a
-		local hot = hover_t("draft" .. id, cx, cy, cw, ch)
+		local hot = hover_t("draft" .. b.id, cx, cy, cw, ch)
 		if hot > 0.01 then rect(cx, cy, cw, ch, alpha(C.SEG, hot), 10) end
+		if on then
+			rect(cx, cy, cw, ch, C.PICKED, 10)
+			frame_line(cx, cy, cw, ch, C.ACCENT, 10, 1.5)
+		end
+		if pickable then button("hero", cx, cy, cw, ch, b.id) end
 		local ph = leader and 40 or 32
 		local py = cy + (ch - ph) / 2
-		local unit = Engine.GetHeroNameByID(id)
+		local unit = Engine.GetHeroNameByID(b.id)
 		if unit then picture(hero_image(unit), cx + 8, py, pw, ph, 6) end
 		if leader then frame_line(cx + 5, py - 3, pw + 6, ph + 6, alpha(C.ACCENT, 0.7 + 0.3 * math.sin(view_state.clock * 2.4)), 9, 2) end
 		local tx, size = cx + 18 + pw, leader and 18 or 15
-		text(fonts.d600, size, string.format("%+.1f%%", c.g), cx + cw - 10, cy + (leader and 9 or 7), value >= 0 and C.WIN or C.LOSE, "right")
-		room = cw - 38 - pw - measure(fonts.d600, size, "+00.0%")
+		if on then
+			local bx, bh = cx + cw - bw - 8, math.min(40, ch - 14)
+			local by = cy + (ch - bh) / 2
+			rect(bx, by, bw, bh, mix(C.ACCENT, C.WHITE, hover_t("draft_take", bx, by, bw, bh) * 0.25), 8)
+			text(fonts.w700, 13, label, bx + bw / 2, by + bh / 2 - 8, C.GOLD_TEXT, "center")
+			button("pick", bx, by, bw, bh, b.id)
+			room = room - 8
+		else
+			text(fonts.d600, size, string.format("%+.1f%%", c.g), cx + cw - 10, cy + 6, b.gain >= 0 and C.WIN or C.LOSE, "right")
+			room = cw - 38 - pw - measure(fonts.d600, size, "+00.0%")
+		end
 		if leader then
 			local tw = measure(fonts.w700, 11, L("rb_draft_top")) + 12
-			rect(tx, cy + 10, tw, 17, C.ACCENT, 5)
-			text(fonts.w700, 11, L("rb_draft_top"), tx + tw / 2, cy + 12, C.GOLD_TEXT, "center")
-			text(fonts.w600, 15, fit(fonts.w600, 15, title, room - tw - 6), tx + tw + 6, cy + 9, C.TEXT)
+			rect(tx, cy + 9, tw, 17, C.ACCENT, 5)
+			text(fonts.w700, 11, L("rb_draft_top"), tx + tw / 2, cy + 11, C.GOLD_TEXT, "center")
+			text(fonts.w600, 15, fit(fonts.w600, 15, hero_title(b.id), room - tw - 6), tx + tw + 6, cy + 8, C.TEXT)
 		else
-			text(fonts.w600, 14, fit(fonts.w600, 14, title, room), tx, cy + 8, C.TEXT)
+			text(fonts.w600, 14, fit(fonts.w600, 14, hero_title(b.id), room), tx, cy + 6, C.TEXT)
 		end
 		for i, line in ipairs(lines) do text(fonts.w500, 13, line, tx, cy + ch - 22 - (#lines - i) * 16, C.MUTED) end
 		G.alpha = saved
-		return y + ch + 6
+		return y + ch + 4
 	end
 
 	function draft.title(label, y, w)
@@ -5188,80 +5553,187 @@ end
 		return y + 26
 	end
 
+	function draft.foe(e, y, w, last)
+		local unit = Engine.GetHeroNameByID(e.id)
+		local shown = math.min(#e.items, draft.big and 3 or 2)
+		local tx, room = 84, w - 108 - shown * 38
+		if unit then picture(hero_image(unit), 16, y + 6, 57, 32, 6) end
+		local value = string.format("%+.1f%%", e.value * 25)
+		local vw = measure(fonts.d600, 13, value)
+		local name, line, px = fit(fonts.w600, 14, hero_title(e.id), room - vw - 8), e.about, w - 16 - shown * 38 + 4
+		text(fonts.w600, 14, name, tx, y + 4, C.TEXT)
+		text(fonts.d600, 13, value, tx + measure(fonts.w600, 14, name) + 8, y + 5, e.value >= 0 and C.WIN or C.LOSE)
+		for i = 1, shown do
+			picture(item_image(e.items[i]), px, y + 10, 34, 25, 5)
+			if hovered(px, y + 10, 34, 25) then line = item_title(e.items[i]) end
+			px = px + 38
+		end
+		text(fonts.w500, 13, fit(fonts.w500, 13, line, room), tx, y + 24, C.MUTED)
+		if not last then rect(16, y + 47, w - 32, 1, C.LINE_FAINT) end
+		return y + 51
+	end
+
+	function draft.team_help(list, y, w)
+		if #list == 0 then return y end
+		rect(16, y + 6, w - 32, 1, C.EDGE)
+		y = draft.title(L("rb_draft_team"), y + 16, w)
+		local tip = nil
+		for _, seat in ipairs(list) do
+			rect(16, y + 5, 22, 22, C.SEG, 6)
+			text(fonts.d600, 13, tostring(seat.pos), 27, y + 8, C.TEXT, "center")
+			local px = w - 16 - #seat.best * 48 + 4
+			text(fonts.w600, 13, fit(fonts.w600, 13, L("rb_role_" .. seat.pos), px - 54), 46, y + 1, C.TEXT)
+			text(fonts.w500, 12, fit(fonts.w500, 12, L(seat.known and "rb_draft_seat" or "rb_draft_free"), px - 54), 46, y + 18, C.MUTED)
+			for _, b in ipairs(seat.best) do
+				local unit = Engine.GetHeroNameByID(b.id)
+				local hot = hover_t("draft_mate" .. b.id, px, y + 4, 44, 25)
+				if unit then picture(hero_image(unit), px, y + 4, 44, 25, 5) end
+				if draft.flagged(b.id) then
+					frame_line(px, y + 4, 44, 25, C.ACCENT, 5, 1.5)
+				elseif hot > 0.01 then
+					frame_line(px, y + 4, 44, 25, alpha(C.TEXT, 0.6 * hot), 5)
+				end
+				if hot > 0.5 then tip = b end
+				button("suggest", px, y + 4, 44, 25, b.id)
+				px = px + 48
+			end
+			y = y + 38
+		end
+		local line = L("rb_draft_team_tip")
+		if tip then line = string.format("%s %+.1f%% · %s", hero_title(tip.id), tip.gain, table.concat(tip.why, " · ")) end
+		text(fonts.w500, 12, fit(fonts.w500, 12, line, w - 32), 16, y, C.MUTED)
+		return y + 20
+	end
+
+	function draft.table_of(view, y, w)
+		rect(16, y, w - 32, 1, C.EDGE)
+		y = y + 12
+		text(fonts.w500, 12, L("rb_draft_duels_unit"), w - 16, y + 2, C.MUTED, "right")
+		y = draft.title(L("rb_draft_duels"), y, w - 90)
+		local col = (w - 32 - 34 - 46) / 5
+		for i, foe in ipairs(view.theirs) do
+			local unit = foe.id > 0 and Engine.GetHeroNameByID(foe.id)
+			if unit then picture(hero_image(unit), 50 + (i - 0.5) * col - 13, y, 26, 26, 13, 0, true) end
+		end
+		y = y + 32
+		for _, row in ipairs(view.duels) do
+			local unit = Engine.GetHeroNameByID(row.id)
+			if unit then picture(hero_image(unit), 16, y + 3, 26, 26, 13, 0, true) end
+			if row.id == view.me.id then frame_line(14, y + 1, 30, 30, C.ACCENT, 15, 1.5) end
+			for i, x in ipairs(row.cells) do
+				if x then
+					local color = x > 0.05 and C.WIN or x < -0.05 and C.LOSE or C.MUTED
+					text(fonts.d600, 13, string.format("%+.1f", x), 50 + (i - 0.5) * col, y + 8, color, "center")
+				end
+			end
+			text(fonts.d600, 15, string.format("%+.1f", row.total), w - 16, y + 7, row.total >= 0 and C.WIN or C.LOSE, "right")
+			y = y + 33
+			rect(16, y - 1, w - 32, 1, C.LINE_FAINT)
+		end
+		return y + 4
+	end
+
+	function draft.advice(view, y, w)
+		if view.me.id > 0 then
+			if view.lane then y = draft.lane_line(view.lane, y, w) end
+			y = draft.title(L("rb_draft_fear"), y, w)
+			for i = #view.foes, 1, -1 do y = draft.foe(view.foes[i], y, w, i == 1) end
+			if #view.foes == 0 then
+				text(fonts.w500, 13, L("rb_draft_empty"), 16, y, C.MUTED)
+				y = y + 20
+			end
+			return draft.team_help(view.help, y, w)
+		end
+		if #view.bans > 0 then
+			y = draft.title(L("rb_draft_ban"), y, w)
+			for _, b in ipairs(view.bans) do y = draft.row(b, y, w) end
+		end
+		local label = L("rb_draft_any")
+		if #view.positions == 1 then label = string.format(L("rb_draft_pick"), L("rb_pos_" .. view.positions[1])) end
+		if view.mine > 0 then label = string.format(L("rb_draft_own"), label) end
+		y = draft.title(label, y, w)
+		if view.empty then
+			text(fonts.w500, 13, fit(fonts.w500, 13, L("rb_draft_none"), w - 32), 16, y, C.MUTED)
+			y = y + 20
+		end
+		local pickable = not GameRules.IsInBanPhase()
+		for i, b in ipairs(view.best) do
+			if view.mine > 0 and i == view.mine + 1 then y = draft.title(L("rb_draft_rest"), y + 8, w) end
+			y = draft.row(b, y, w, i == 1, pickable)
+		end
+		return draft.team_help(view.help, y, w)
+	end
+
+	function draft.header(view, full)
+		local w = 340
+		local gw, gh = measure(fonts.icon, 16, "\u{f0c0}")
+		text(fonts.icon, 16, "\u{f0c0}", 24 - gw / 2, 23 - gh / 2, C.ACCENT)
+		text(fonts.d600, 16, L("rb_draft"), 42, 13, C.TEXT)
+		text(fonts.w500, 12, L("rb_rank_" .. view.rank), full - 48, 16, C.MUTED, "right")
+		local icon = draft.big and "\u{f066}" or "\u{f065}"
+		gw, gh = measure(fonts.icon, 13, icon)
+		local hot = hover_t("draft_size", full - 40, 8, 30, 30)
+		rect(full - 40, 8, 30, 30, alpha(C.SEG_ON, hot), 8)
+		text(fonts.icon, 13, icon, full - 25 - gw / 2, 23 - gh / 2, mix(C.MUTED, C.TEXT, hot))
+		button("size", full - 40, 8, 30, 30)
+		rect(0, 45, full, 1, C.EDGE)
+		text(fonts.w500, 13, L("rb_draft_chance"), 16, 58, C.MUTED)
+		if view.chance then
+			if view_state.anim.draft_chance == nil then view_state.anim.draft_chance = 50 end
+			local shown = tween("draft_chance", view.chance, 5)
+			text(fonts.d600, 20, math.floor(shown + 0.5) .. "%", w - 16, 54, C.TEXT, "right")
+			local split = (w - 32) * shown / 100
+			rect(16, 84, split, 4, C.WIN, 2)
+			rect(16 + split, 84, w - 32 - split, 4, C.LOSE, 2)
+			rect(w / 2, 80, 1, 12, C.MUTED)
+		else
+			rect(16, 84, w - 32, 4, C.SEG_ON, 2)
+		end
+		local y = draft.team(view.ours, 100, w, C.WIN, view.me)
+		return draft.team(view.theirs, y, w, C.LOSE) + 10
+	end
+
 	function draft.draw()
 		local view = draft.view
 		draft.rect = nil
+		for i = #draft.buttons, 1, -1 do draft.buttons[i] = nil end
 		if not draft.on or not view then
 			view_state.anim.draft, view_state.anim.draft_h, draft.rows = 0, nil, {}
+			draft.sel, draft.flags = nil, {}
 			return
 		end
+		if draft.big == nil then draft.big = db.ranked_builder_panels.draft_big == true end
+		if draft.sel and view_state.clock > draft.sel.till then draft.sel = nil end
 		draft.scan()
-		local screen, w = Render.ScreenSize(), 340
-		local s = math.max(0.5, screen.y / STYLE.BASE_H) * ui.scale:Get() / 100
-		local x, y = place_panel(draft, "draft", screen.x - (w + 16) * s, 92 * s, screen.x - w * s, screen.y - 60 * s)
+		local screen, w = Render.ScreenSize(), draft.big and 740 or 340
+		local h = tween("draft_h", draft.h or 300, 12)
+		local s = math.min(math.max(0.5, screen.y / STYLE.BASE_H) * ui.scale:Get() / 100, (screen.y - 16) / h)
+		local x, y = place_panel(draft, "draft", screen.x - (w + 16) * s, 92 * s, screen.x - w * s, screen.y - math.min(h * s, screen.y - 8))
 		G.alpha = tween("draft", 1, 10)
 		if #view.best > 0 then draft.marks(view) end
-		G.ox, G.oy, G.s = x, y, s
-		local h = tween("draft_h", draft.h or 300, 12)
+		G.ox, G.oy, G.s, G.buttons = x, y, s, draft.buttons
 		draft.rect = { x = x, y = y, w = w * s, h = h * s }
 		shadow(0, 0, w, h, 16, 22)
 		rect(0, 0, w, h, C.SHOP_BG, 16)
 		grad(0, 0, w, 46, C.SHOP_TOP, C.SHOP_TOP, C.BG_BOTTOM, C.BG_BOTTOM, 16)
 		frame_line(0, 0, w, h, C.EDGE, 16)
-		local gw, gh = measure(fonts.icon, 16, "\u{f0c0}")
-		text(fonts.icon, 16, "\u{f0c0}", 24 - gw / 2, 23 - gh / 2, C.ACCENT)
-		text(fonts.d600, 16, L("rb_draft"), 42, 13, C.TEXT)
-		text(fonts.w500, 12, L("rb_rank_" .. view.rank), w - 16, 16, C.MUTED, "right")
-		rect(0, 45, w, 1, C.EDGE)
-		y = 58
-		text(fonts.w500, 13, L("rb_draft_chance"), 16, y, C.MUTED)
-		if view.chance then
-			if view_state.anim.draft_chance == nil then view_state.anim.draft_chance = 50 end
-			local shown = tween("draft_chance", view.chance, 5)
-			text(fonts.d600, 20, math.floor(shown + 0.5) .. "%", w - 16, y - 4, C.TEXT, "right")
-			local split = (w - 32) * shown / 100
-			rect(16, y + 26, split, 4, C.WIN, 2)
-			rect(16 + split, y + 26, w - 32 - split, 4, C.LOSE, 2)
-			rect(16 + (w - 32) / 2, y + 22, 1, 12, C.MUTED)
-		else
-			rect(16, y + 26, w - 32, 4, C.SEG_ON, 2)
-		end
 		for _, c in pairs(draft.rows) do c.live = false end
-		y = draft.team(view.ours, y + 42, w, C.WIN, view.me)
-		y = draft.team(view.theirs, y, w, C.LOSE) + 12
-		if view.me.id > 0 then
-			y = draft.title(string.format(L("rb_draft_mine"), hero_title(view.me.id)), y, w)
-			for i, list in ipairs({ view.foes, view.mates }) do
-				for _, e in ipairs(list) do y = draft.row(e.id, hero_title(e.id), { L(i == 1 and "rb_draft_foe" or "rb_draft_mate") }, e.value * 25, y, w) end
-			end
-			if #view.foes + #view.mates == 0 then
-				text(fonts.w500, 13, L("rb_draft_empty"), 16, y, C.MUTED)
-				y = y + 20
-			end
+		y = draft.header(view, w)
+		if draft.big then
+			if #view.duels > 0 then y = draft.table_of(view, y + 4, 340) end
+			rect(340, 58, 1, h - 74, C.EDGE)
+			G.ox = G.ox + 340 * s
+			y = math.max(y, draft.advice(view, 58, 400))
 		else
-			if #view.bans > 0 then
-				y = draft.title(L("rb_draft_ban"), y, w)
-				for _, b in ipairs(view.bans) do y = draft.row(b.id, hero_title(b.id), b.why, b.gain, y, w) end
-			end
-			local label = L("rb_draft_any")
-			if #view.positions == 1 then label = string.format(L("rb_draft_pick"), L("rb_pos_" .. view.positions[1])) end
-			if view.mine > 0 then label = string.format(L("rb_draft_own"), label) end
-			y = draft.title(label, y, w)
-			if view.empty then
-				text(fonts.w500, 13, fit(fonts.w500, 13, L("rb_draft_none"), w - 32), 16, y, C.MUTED)
-				y = y + 20
-			end
-			for i, b in ipairs(view.best) do
-				if view.mine > 0 and i == view.mine + 1 then y = draft.title(L("rb_draft_rest"), y + 8, w) end
-				y = draft.row(b.id, hero_title(b.id), b.why, b.gain, y, w, i == 1)
-			end
+			y = draft.advice(view, y, w)
 		end
 		for id, c in pairs(draft.rows) do
 			if not c.live then draft.rows[id] = nil end
 		end
 		draft.h = y + 8
-		G.alpha = 1
+		G.alpha, G.buttons = 1, nil
 	end
+
 
 	function shop.showing()
 		return ui.shop:Get() and Engine.IsShopOpen() and view_state.shop.geom ~= nil
@@ -5525,7 +5997,7 @@ end
 
 function script.OnKeyEvent(data)
 	if not ui.enable:Get() then return true end
-	return drag_panel(draft, "draft", data.key, data.event) and hud.event(data.key, data.event) and shop.event(data.key, data.event)
+	return draft.event(data.key, data.event) and hud.event(data.key, data.event) and shop.event(data.key, data.event)
 end
 
 function script.OnFrame()
